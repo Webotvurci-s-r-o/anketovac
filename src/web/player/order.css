@@ -1,0 +1,188 @@
+/* Mobil — otázka „Seřaď odpovědi“ (order). */
+.pl-order {
+  gap: 8px;
+}
+.pl-order-hint {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--aquamarine);
+}
+.pl-order-axis {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.pl-order-axis--last {
+  text-align: right;
+}
+.pl-order-list {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+  overflow-y: auto;
+}
+.pl-order-item {
+  flex: 1 1 0;
+  min-height: 54px;
+  max-height: 96px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 14px 8px 8px;
+  border: 2px solid color-mix(in srgb, var(--item-color) 55%, transparent);
+  border-radius: var(--radius-lg);
+  background: var(--deep);
+  color: var(--white);
+  text-align: left;
+  font-weight: 700;
+  font-size: clamp(16px, 4.6vw, 19px);
+  line-height: 1.2;
+  touch-action: manipulation;
+  transition: background 160ms var(--ease-out), color 160ms, filter 90ms;
+}
+.pl-order-item:active:not(:disabled) {
+  filter: brightness(1.15);
+}
+.pl-order-item.is-picked {
+  background: var(--item-color);
+  border-color: var(--item-color);
+  color: var(--oxford-blue);
+  box-shadow: inset 0 -4px 0 rgba(0, 11, 34, 0.18);
+}
+.pl-order-item:disabled {
+  filter: grayscale(0.6) brightness(0.7);
+}
+.pl-order-num {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--item-color, var(--aquamarine));
+  color: var(--oxford-blue);
+  font-weight: 800;
+  font-size: 19px;
+}
+.pl-order-item.is-picked .pl-order-num {
+  background: var(--oxford-blue);
+  color: var(--white);
+}
+.pl-order-text {
+  overflow-wrap: anywhere;
+}
+.pl-order-actions {
+  display: flex;
+  gap: 10px;
+}
+.pl-order-clear,
+.pl-order-submit {
+  min-height: 56px;
+  border-radius: var(--radius-lg);
+  font-weight: 800;
+  font-size: 18px;
+  touch-action: manipulation;
+}
+.pl-order-clear {
+  flex: 0 0 auto;
+  padding: 0 18px;
+  border: 2px solid var(--line);
+  background: transparent;
+  color: var(--white);
+}
+.pl-order-submit {
+  flex: 1;
+  border: 0;
+  background: var(--aquamarine);
+  color: var(--oxford-blue);
+}
+.pl-order-clear:disabled,
+.pl-order-submit:disabled {
+  opacity: 0.4;
+}
+
+/* Odesláno */
+.pl-order-sent-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  max-width: 360px;
+}
+.pl-order-sent-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 12px 6px 6px;
+  border-radius: var(--radius-sm);
+  color: var(--oxford-blue);
+  font-weight: 700;
+  text-align: left;
+}
+.pl-order-sent-list .pl-order-num {
+  width: 30px;
+  height: 30px;
+  font-size: 16px;
+  background: var(--oxford-blue);
+  color: var(--white);
+}
+
+/* Vyhodnocení */
+.pl-order-result {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  max-width: 360px;
+  margin: 4px auto 0;
+  text-align: left;
+}
+.pl-order-result-score {
+  font-size: 16px;
+  text-align: center;
+}
+.pl-order-result-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.pl-order-result-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 10px 5px 5px;
+  border-radius: var(--radius-sm);
+  border: 2px solid color-mix(in srgb, var(--item-color) 50%, transparent);
+  background: var(--deep);
+  color: var(--white);
+  font-weight: 700;
+  font-size: 15px;
+}
+.pl-order-result-list li.is-hit {
+  border-color: var(--aquamarine);
+}
+.pl-order-result-list .pl-order-num {
+  width: 28px;
+  height: 28px;
+  font-size: 15px;
+}
+.pl-order-result-list .pl-order-text {
+  flex: 1;
+}
+.pl-order-mark {
+  font-weight: 800;
+  color: var(--error);
+}
+.pl-order-result-list li.is-hit .pl-order-mark {
+  color: var(--aquamarine);
+}

@@ -1,0 +1,345 @@
+/* Mobil: dělo (SabotageButton), efekty sabotáže (SabotageEffects) a hlasování o trestu (PunishmentVote).
+   Samostatný soubor, ať se nepere s player.css. */
+
+/* --- dělo ------------------------------------------------------------------------- */
+.mech-cannon {
+  padding: 6px 12px 0;
+}
+
+.mech-cannon-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mech-cannon-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 48px;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--answer-2);
+  color: var(--oxford-blue);
+  font: inherit;
+  font-weight: 800;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 4px 0 rgb(0 0 0 / 0.35);
+}
+
+.mech-cannon-btn:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 rgb(0 0 0 / 0.35);
+}
+
+.mech-cannon-btn:disabled {
+  background: var(--line);
+  color: var(--muted);
+  box-shadow: none;
+  cursor: default;
+}
+
+.mech-cannon-label {
+  font-size: 17px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+.mech-cannon-target {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.mech-cannon-count {
+  margin-left: auto;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgb(0 11 34 / 0.18);
+  font-size: 15px;
+}
+
+.mech-cannon-note {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.mech-cannon-note--hot {
+  color: var(--answer-3);
+  font-weight: 600;
+}
+
+.mech-cannon.is-fresh .mech-cannon-btn:not(:disabled) {
+  animation: mech-pulse 0.6s ease-in-out 3;
+}
+
+.mech-cannon-flash {
+  margin: 0;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background: var(--deep);
+  border: 2px solid var(--answer-2);
+  font-weight: 800;
+}
+
+@keyframes mech-pulse {
+  50% {
+    transform: scale(1.04);
+    box-shadow: 0 0 0 6px rgb(255 122 107 / 0.35);
+  }
+}
+
+/* --- zásah: varování v úvodu ------------------------------------------------------------- */
+.mech-warn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 12px auto 0;
+  padding: 10px 14px;
+  max-width: 340px;
+  border-radius: 8px;
+  background: var(--answer-2);
+  color: var(--oxford-blue);
+  font-weight: 600;
+}
+
+.mech-warn-icon {
+  font-size: 28px;
+}
+
+/* --- shuffle ------------------------------------------------------------------------------ */
+.mech-shuffle-note {
+  margin: 0 0 6px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--deep);
+  border: 1px dashed var(--answer-4);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* --- mlha ---------------------------------------------------------------------------------- */
+.mech-fog {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  touch-action: none;
+}
+
+.mech-fog-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+
+.mech-fog-text {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  top: 14%;
+  margin: 0;
+  text-align: center;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--oxford-blue);
+  pointer-events: none;
+}
+
+/* --- inkoust ------------------------------------------------------------------------------- */
+.mech-ink {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.mech-ink-blot {
+  position: absolute;
+  fill: #10061f;
+  filter: drop-shadow(0 0 6px rgb(0 0 0 / 0.5));
+}
+
+.mech-ink-text {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  top: 64px;
+  margin: 0;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: rgb(16 6 31 / 0.85);
+  text-align: center;
+  font-weight: 800;
+}
+
+/* --- hlasování o trestu --------------------------------------------------------------------- */
+.mech-pv {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 24px 16px 32px;
+  text-align: center;
+}
+
+.mech-pv-who {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 100%;
+}
+
+.mech-pv-name {
+  font-size: 22px;
+  font-weight: 800;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mech-pv-title {
+  margin: 0;
+  font-size: 40px;
+  color: var(--answer-3);
+}
+
+.mech-pv-task {
+  margin: 0;
+  padding: 16px;
+  width: 100%;
+  border-radius: 16px;
+  background: var(--deep);
+  border: 2px solid var(--line);
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.mech-pv-q {
+  margin: 6px 0 0;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.mech-pv-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  width: 100%;
+}
+
+.mech-pv-btn {
+  min-height: 120px;
+  border: 0;
+  border-radius: 16px;
+  color: var(--oxford-blue);
+  font: inherit;
+  font-size: 22px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 5px 0 rgb(0 0 0 / 0.35);
+}
+
+.mech-pv-btn:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 rgb(0 0 0 / 0.35);
+}
+
+.mech-pv-btn:disabled {
+  opacity: 0.5;
+}
+
+.mech-pv-btn--yes {
+  background: var(--aquamarine);
+}
+
+.mech-pv-btn--no {
+  background: var(--answer-2);
+}
+
+.mech-pv-sent {
+  margin: 8px 0 0;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--aquamarine);
+}
+
+.mech-pv-live {
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.mech-pv-result {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 6px 0 0;
+  padding: 14px 18px;
+  border: 4px solid currentColor;
+  border-radius: 16px;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.mech-pv-result.is-pass {
+  color: var(--aquamarine);
+}
+
+.mech-pv-result.is-fail {
+  color: var(--error);
+}
+
+.mech-pv-result .num {
+  font-size: 16px;
+  color: var(--mist);
+}
+
+/* Verze 2: Pal! je výraznější — větší, pulzuje, cíl je čitelný (zpětná vazba: sabotáž nikdo nepochopil). */
+.mech-cannon-btn {
+  min-height: 58px;
+  padding: 10px 16px;
+  border-radius: 12px;
+}
+.mech-cannon-btn:not(:disabled) {
+  animation: mech-cannon-pulse 1.3s ease-in-out infinite;
+}
+.mech-cannon-label {
+  font-size: 20px;
+}
+.mech-cannon-target {
+  font-size: 16px;
+  font-weight: 700;
+}
+@keyframes mech-cannon-pulse {
+  0%,
+  100% {
+    box-shadow:
+      0 4px 0 rgb(0 0 0 / 0.35),
+      0 0 0 0 color-mix(in srgb, var(--answer-2) 70%, transparent);
+  }
+  50% {
+    box-shadow:
+      0 4px 0 rgb(0 0 0 / 0.35),
+      0 0 0 10px color-mix(in srgb, var(--answer-2) 0%, transparent);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mech-cannon-btn:not(:disabled) {
+    animation: none;
+  }
+}

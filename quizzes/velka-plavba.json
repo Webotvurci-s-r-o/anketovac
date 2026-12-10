@@ -1,0 +1,512 @@
+{
+  "slug": "velka-plavba",
+  "title": "Velká plavba: od ZŠ po AI",
+  "description": "25 otázek: základní škola, filmy, Shoptet, AI a trocha srandy. Ověřeno třemi AI (Claude, Fable, Codex).",
+  "language": "cs",
+  "defaults": {
+    "timeLimitSec": 20,
+    "pointsMultiplier": 1
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "text": "Kolik je 7 × 8?",
+      "answers": [
+        {
+          "text": "63"
+        },
+        {
+          "text": "56",
+          "correct": true
+        },
+        {
+          "text": "54"
+        },
+        {
+          "text": "48"
+        }
+      ],
+      "explanation": "Sedm krát osm je padesát šest. Tohle se nezapomíná!"
+    },
+    {
+      "type": "choice",
+      "text": "Jak se jmenuje kapitán z Pirátů z Karibiku, kterého hraje Johnny Depp?",
+      "answers": [
+        {
+          "text": "Hector Barbossa"
+        },
+        {
+          "text": "Davy Jones"
+        },
+        {
+          "text": "Jack Sparrow",
+          "correct": true
+        },
+        {
+          "text": "Will Turner"
+        }
+      ],
+      "explanation": "Kapitán Jack Sparrow. KAPITÁN!"
+    },
+    {
+      "type": "choice",
+      "text": "Jak se jmenuje řešení Shoptetu na míru pro největší e-shopy?",
+      "answers": [
+        {
+          "text": "Shoptet Titanic"
+        },
+        {
+          "text": "Shoptet Pro Max"
+        },
+        {
+          "text": "Shoptet Gold"
+        },
+        {
+          "text": "Shoptet Premium",
+          "correct": true
+        }
+      ],
+      "explanation": "Shoptet Premium – a my jsme Premium partner. 😎"
+    },
+    {
+      "type": "choice",
+      "text": "Kdo vymyslel slovo „robot“?",
+      "answers": [
+        {
+          "text": "Josef Čapek",
+          "correct": true
+        },
+        {
+          "text": "Isaac Asimov"
+        },
+        {
+          "text": "Alan Turing"
+        },
+        {
+          "text": "Karel Čapek"
+        }
+      ],
+      "explanation": "Karel chtěl „laboři“. Bratr Josef se štětcem v puse zamumlal „roboti“ a bylo to."
+    },
+    {
+      "type": "choice",
+      "text": "Jaký tvar mají bobky vombata?",
+      "answers": [
+        {
+          "text": "Hvězdičky"
+        },
+        {
+          "text": "Spirálky"
+        },
+        {
+          "text": "Kuličky"
+        },
+        {
+          "text": "Kostičky",
+          "correct": true
+        }
+      ],
+      "explanation": "Vombat dělá hranaté bobky a značkuje si jimi území."
+    },
+    {
+      "type": "choice",
+      "text": "Co má větší hmotnost: kilogram peří, nebo kilogram železa?",
+      "answers": [
+        {
+          "text": "Mají stejnou hmotnost",
+          "correct": true
+        },
+        {
+          "text": "Záleží na barvě peří"
+        },
+        {
+          "text": "Kilogram peří"
+        },
+        {
+          "text": "Kilogram železa"
+        }
+      ],
+      "explanation": "Kilogram je kilogram. Peří jen potřebuje větší zasedačku."
+    },
+    {
+      "type": "choice",
+      "text": "Kdo režíroval film Pelíšky?",
+      "answers": [
+        {
+          "text": "Jan Svěrák"
+        },
+        {
+          "text": "Zdeněk Svěrák"
+        },
+        {
+          "text": "Jan Hřebejk",
+          "correct": true
+        },
+        {
+          "text": "Jiří Menzel"
+        }
+      ],
+      "explanation": "Pelíšky (1999) natočil Jan Hřebejk podle předlohy Petra Šabacha."
+    },
+    {
+      "type": "choice",
+      "text": "Jak se jmenuje e-commerce veletrh a konference, kterou pořádá Shoptet?",
+      "answers": [
+        {
+          "text": "Reshoper",
+          "correct": true
+        },
+        {
+          "text": "Objednávkobraní"
+        },
+        {
+          "text": "Shoptetstock"
+        },
+        {
+          "text": "Košíkfest"
+        }
+      ],
+      "explanation": "Reshoper, v říjnu 2026 na pražském Výstavišti. Objednávkobraní ale zní taky dobře."
+    },
+    {
+      "type": "choice",
+      "text": "Slavný chyták, na kterém AI dlouho pohořela: kolik písmen „r“ je ve slově strawberry?",
+      "answers": [
+        {
+          "text": "2"
+        },
+        {
+          "text": "1"
+        },
+        {
+          "text": "3",
+          "correct": true
+        },
+        {
+          "text": "4"
+        }
+      ],
+      "explanation": "St-r-awbe-rr-y. Tři. Modely roky sebejistě tvrdily, že dvě."
+    },
+    {
+      "type": "choice",
+      "text": "Kolik srdcí má chobotnice?",
+      "answers": [
+        {
+          "text": "3",
+          "correct": true
+        },
+        {
+          "text": "1"
+        },
+        {
+          "text": "2"
+        },
+        {
+          "text": "8"
+        }
+      ],
+      "explanation": "Dvě srdce pumpují krev přes žábry, třetí do zbytku těla."
+    },
+    {
+      "type": "choice",
+      "text": "Která řeka je nejdelší na území Česka?",
+      "answers": [
+        {
+          "text": "Ohře"
+        },
+        {
+          "text": "Morava"
+        },
+        {
+          "text": "Labe"
+        },
+        {
+          "text": "Vltava",
+          "correct": true
+        }
+      ],
+      "explanation": "Vltava má 430 km. Labe u nás jen asi 370 km, i když si pak drze nechá jméno až do moře."
+    },
+    {
+      "type": "choice",
+      "text": "Jakou barvu pilulky si Neo vybere od Morfea v Matrixu (1999)?",
+      "answers": [
+        {
+          "text": "Zelenou"
+        },
+        {
+          "text": "Červenou",
+          "correct": true
+        },
+        {
+          "text": "Modrou"
+        },
+        {
+          "text": "Žlutou"
+        }
+      ],
+      "explanation": "Červenou. Modrá by znamenala zavřít ticket a dělat, že problém není."
+    },
+    {
+      "type": "choice",
+      "text": "Kdo založil Shoptet?",
+      "answers": [
+        {
+          "text": "Miroslav Uďan",
+          "correct": true
+        },
+        {
+          "text": "Jakub Havrlant"
+        },
+        {
+          "text": "Tomáš Čupr"
+        },
+        {
+          "text": "Ondřej Fryc"
+        }
+      ],
+      "explanation": "Miroslav Uďan, 2009. Čupr má Rohlík, Havrlant Rockaway a Fryc založil Mall."
+    },
+    {
+      "type": "choice",
+      "text": "Co znamená písmeno T ve zkratce GPT? Optimus Prime zatím zůstává v garáži.",
+      "answers": [
+        {
+          "text": "Terminator"
+        },
+        {
+          "text": "Translator"
+        },
+        {
+          "text": "Transformer",
+          "correct": true
+        },
+        {
+          "text": "Telepat"
+        }
+      ],
+      "explanation": "Transformer je typ architektury modelu. Na náklaďák se při stand-upu nepřemění."
+    },
+    {
+      "type": "choice",
+      "text": "Které zvíře je oficiálním národním zvířetem Skotska?",
+      "answers": [
+        {
+          "text": "Lochneska"
+        },
+        {
+          "text": "Jednorožec",
+          "correct": true
+        },
+        {
+          "text": "Jelen"
+        },
+        {
+          "text": "Ovce"
+        }
+      ],
+      "explanation": "Jednorožec, už od středověku. Skoti si prostě vybrali zvíře, které jim nikdo nesní."
+    },
+    {
+      "type": "choice",
+      "text": "Jaké je hlavní město Austrálie?",
+      "answers": [
+        {
+          "text": "Melbourne"
+        },
+        {
+          "text": "Perth"
+        },
+        {
+          "text": "Sydney"
+        },
+        {
+          "text": "Canberra",
+          "correct": true
+        }
+      ],
+      "explanation": "Canberra – postavená schválně jako kompromis mezi Sydney a Melbourne."
+    },
+    {
+      "type": "choice",
+      "text": "Které auto Doc přestavěl na stroj času v Návratu do budoucnosti (1985)?",
+      "answers": [
+        {
+          "text": "Trabant 601"
+        },
+        {
+          "text": "Ferrari F40"
+        },
+        {
+          "text": "DeLorean DMC-12",
+          "correct": true
+        },
+        {
+          "text": "Škoda Favorit"
+        }
+      ],
+      "explanation": "DeLorean. Ideální služebák, když byl deadline už včera."
+    },
+    {
+      "type": "choice",
+      "text": "Která služba Shoptetu řeší podání zásilek a tisk přepravních štítků?",
+      "answers": [
+        {
+          "text": "Shoptet Pay"
+        },
+        {
+          "text": "Shoptet Balíky",
+          "correct": true
+        },
+        {
+          "text": "Shoptet Univerzita"
+        },
+        {
+          "text": "Shoptet Kampaně"
+        }
+      ],
+      "explanation": "Shoptet Balíky. Objednávka se totiž k zákazníkovi sama neprokliká."
+    },
+    {
+      "type": "choice",
+      "text": "Jak se říká, když si AI sebejistě vymyslí nepravdivou informaci?",
+      "answers": [
+        {
+          "text": "Halucinace",
+          "correct": true
+        },
+        {
+          "text": "Glitch"
+        },
+        {
+          "text": "Overfitting"
+        },
+        {
+          "text": "Deja vu"
+        }
+      ],
+      "explanation": "Halucinace – proto se vyplatí fakta ověřovat."
+    },
+    {
+      "type": "choice",
+      "text": "Jakou barvu má kůže dospělého ledního medvěda pod srstí?",
+      "answers": [
+        {
+          "text": "Růžovou"
+        },
+        {
+          "text": "Bílou"
+        },
+        {
+          "text": "Černou",
+          "correct": true
+        },
+        {
+          "text": "Modrou"
+        }
+      ],
+      "explanation": "Černou. Bílý kožich je marketing, pod ním jede dark mode."
+    },
+    {
+      "type": "choice",
+      "text": "Která planeta je nejblíž Slunci?",
+      "answers": [
+        {
+          "text": "Venuše"
+        },
+        {
+          "text": "Merkur",
+          "correct": true
+        },
+        {
+          "text": "Mars"
+        },
+        {
+          "text": "Země"
+        }
+      ],
+      "explanation": "Merkur – a přesto nejteplejší planetou je Venuše."
+    },
+    {
+      "type": "choice",
+      "text": "Ve kterém díle Star Wars řekne Darth Vader Lukovi, že je jeho otec?",
+      "answers": [
+        {
+          "text": "Nová naděje"
+        },
+        {
+          "text": "Návrat Jediho"
+        },
+        {
+          "text": "Pomsta Sithů"
+        },
+        {
+          "text": "Impérium vrací úder",
+          "correct": true
+        }
+      ],
+      "explanation": "Epizoda V (1980). Největší spoiler dějin a nejhorší rodinná oslava v galaxii."
+    },
+    {
+      "type": "choice",
+      "text": "Jakou standardní cestu přidáš za doménu Shoptet e-shopu pro vstup do administrace?",
+      "answers": [
+        {
+          "text": "/wp-admin"
+        },
+        {
+          "text": "/administrator"
+        },
+        {
+          "text": "/admin",
+          "correct": true
+        },
+        {
+          "text": "/kapitansky-mustek"
+        }
+      ],
+      "explanation": "/admin. E-shop má administraci; kapitánský můstek jsme si přidali až my."
+    },
+    {
+      "type": "choice",
+      "text": "Který program v roce 2016 porazil legendárního hráče Go Lee Sedola?",
+      "answers": [
+        {
+          "text": "Deep Blue"
+        },
+        {
+          "text": "AlphaGo",
+          "correct": true
+        },
+        {
+          "text": "ChatGPT"
+        },
+        {
+          "text": "Watson"
+        }
+      ],
+      "explanation": "AlphaGo od DeepMind vyhrál 4:1. Deep Blue porazil Kasparova v šachu."
+    },
+    {
+      "type": "choice",
+      "text": "Jak dlouho trvala nejkratší válka v historii (Británie vs. Zanzibar, 1896)?",
+      "answers": [
+        {
+          "text": "Asi 40 minut",
+          "correct": true
+        },
+        {
+          "text": "Asi 2 dny"
+        },
+        {
+          "text": "Asi týden"
+        },
+        {
+          "text": "Asi 4 hodiny"
+        }
+      ],
+      "explanation": "Zhruba 38–45 minut. Kratší než tahle porada."
+    }
+  ]
+}

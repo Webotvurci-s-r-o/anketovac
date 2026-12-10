@@ -1,0 +1,154 @@
+/* Kapitán: panel trestu a sabotáží (MechanicsPanel). */
+.mech-cap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mech-cap-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mech-cap-h {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.mech-cap-extra > summary {
+  cursor: pointer;
+}
+
+.mech-cap-extra[open] > summary {
+  margin-bottom: 8px;
+}
+
+.mech-cap-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mech-cap-toggle input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--aquamarine);
+}
+
+.mech-cap-pun {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+}
+
+.mech-cap-who {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.mech-cap-task {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.mech-cap-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.mech-cap-actions select {
+  min-height: 36px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--deep);
+  color: var(--white);
+  font: inherit;
+}
+
+.mech-cap-sab p {
+  margin: 0 0 8px;
+}
+
+/* Posádky, kapitánský rozkaz, Král moří */
+.mech-cap-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+}
+
+.mech-cap-block h3 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.mech-cap-block p {
+  margin: 0;
+}
+
+.mech-cap-block select {
+  min-height: 36px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--deep);
+  color: var(--white);
+  font: inherit;
+}
+
+.mech-cap-crews {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mech-cap-crew {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  flex-wrap: wrap;
+  padding-left: 8px;
+  border-left: 4px solid var(--crew, var(--line));
+}
+
+.mech-cap-crew small {
+  opacity: 0.75;
+}
+
+.mech-cap-decree {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.player-crew {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0 6px;
+  border-radius: 999px;
+  border: 1px solid var(--crew, var(--line));
+  font-size: 13px;
+}

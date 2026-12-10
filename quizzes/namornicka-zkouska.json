@@ -1,0 +1,120 @@
+{
+  "slug": "namornicka-zkouska",
+  "title": "Námořnická zkouška",
+  "description": "Ukázkový kvíz s 10 otázkami o moři a lodích.",
+  "language": "cs",
+  "defaults": {
+    "timeLimitSec": 20,
+    "pointsMultiplier": 1
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "text": "Jak se jmenuje přední část lodi?",
+      "answers": [
+        { "text": "Příď", "correct": true },
+        { "text": "Záď" },
+        { "text": "Kýl" },
+        { "text": "Stěžeň" }
+      ],
+      "explanation": "Příď je vpředu, záď vzadu."
+    },
+    {
+      "type": "choice",
+      "text": "Co se měří v uzlech?",
+      "answers": [
+        { "text": "Hloubka" },
+        { "text": "Rychlost", "correct": true },
+        { "text": "Vzdálenost" },
+        { "text": "Síla větru" }
+      ],
+      "explanation": "Jeden uzel je jedna námořní míle za hodinu."
+    },
+    {
+      "type": "choice",
+      "text": "Kolik kilometrů měří jedna námořní míle?",
+      "timeLimitSec": 15,
+      "answers": [
+        { "text": "1,609 km" },
+        { "text": "1,852 km", "correct": true },
+        { "text": "2,000 km" },
+        { "text": "1,000 km" }
+      ],
+      "explanation": "Námořní míle má přesně 1 852 metrů."
+    },
+    {
+      "type": "truefalse",
+      "text": "Mrtvé moře je ve skutečnosti jezero.",
+      "timeLimitSec": 10,
+      "correct": true,
+      "explanation": "Je to bezodtoké slané jezero."
+    },
+    {
+      "type": "choice",
+      "text": "Který oceán je největší?",
+      "timeLimitSec": 10,
+      "answers": [
+        { "text": "Atlantský" },
+        { "text": "Indický" },
+        { "text": "Tichý", "correct": true },
+        { "text": "Severní ledový" }
+      ]
+    },
+    {
+      "type": "choice",
+      "text": "Jak se anglicky řekne levobok?",
+      "answers": [
+        { "text": "Starboard" },
+        { "text": "Port", "correct": true },
+        { "text": "Bow" },
+        { "text": "Stern" }
+      ],
+      "explanation": "Port je levobok, starboard pravobok."
+    },
+    {
+      "type": "choice",
+      "text": "Která z těchto zemí nemá moře?",
+      "answers": [
+        { "text": "Chorvatsko" },
+        { "text": "Slovinsko" },
+        { "text": "Maďarsko", "correct": true },
+        { "text": "Polsko" }
+      ]
+    },
+    {
+      "type": "choice",
+      "text": "Kdo velel výpravě, která roku 1519 vyplula k prvnímu obeplutí světa?",
+      "answers": [
+        { "text": "Kryštof Kolumbus" },
+        { "text": "Vasco da Gama" },
+        { "text": "Fernão de Magalhães", "correct": true },
+        { "text": "James Cook" }
+      ],
+      "explanation": "Magalhães cestou zahynul, výpravu roku 1522 dokončil Juan Sebastián Elcano."
+    },
+    {
+      "type": "choice",
+      "text": "Kde leží nejhlubší místo světového oceánu?",
+      "pointsMultiplier": 2,
+      "answers": [
+        { "text": "Mariánský příkop", "correct": true },
+        { "text": "Portorický příkop" },
+        { "text": "Jávský příkop" },
+        { "text": "Tonžský příkop" }
+      ],
+      "explanation": "Prohlubeň Challenger v něm sahá téměř 11 km pod hladinu. Otázka je za dvojnásobek bodů."
+    },
+    {
+      "type": "choice",
+      "text": "Jak se jmenuje vlajka s lebkou a zkříženými hnáty, kterou používali piráti?",
+      "timeLimitSec": 15,
+      "answers": [
+        { "text": "Jolly Roger", "correct": true },
+        { "text": "Blue Peter" },
+        { "text": "Red Ensign" },
+        { "text": "Union Jack" }
+      ],
+      "explanation": "Jolly Roger vlála na pirátských lodích. Blue Peter je naopak signální vlajka „P“, která oznamuje, že loď brzy vyplouvá."
+    }
+  ]
+}

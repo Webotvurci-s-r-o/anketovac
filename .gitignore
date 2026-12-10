@@ -1,0 +1,22 @@
+node_modules/
+dist/
+data/
+.env
+/brandkit_webotvurci.pdf
+test-results/
+playwright-report/
+*.log
+.DS_Store
+
+# Lokální data, soukromé kvízy a tabulky
+*.xlsx
+/quizzes/private/
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+.env.*
+!.env.example
+.claude/settings.local.json
+.orca/
+.claude/worktrees/

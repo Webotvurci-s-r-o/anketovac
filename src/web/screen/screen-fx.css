@@ -1,0 +1,840 @@
+/* Plátno — živé efekty scén (doplněk k screen.css). Jen transform/opacity animace, ať plátno drží 60 fps. */
+
+.scr-shaker {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+/* --- Přechod mezi scénami (SceneWipe) ------------------------------------------------- */
+.sw {
+  position: absolute;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  overflow: hidden;
+}
+.sw-band {
+  position: absolute;
+  top: -12%;
+  bottom: -12%;
+  left: 0;
+  width: 2400px;
+  transform: translate3d(-2900px, 0, 0) skewX(-14deg);
+  animation: sw-pass 1000ms cubic-bezier(0.65, 0, 0.35, 1) both;
+  will-change: transform;
+}
+.sw-band--3 {
+  background: var(--deep);
+  animation-delay: 0ms;
+}
+.sw-band--2 {
+  background: #2a7fc2;
+  animation-delay: 50ms;
+}
+.sw-band--1 {
+  background: var(--aquamarine);
+  animation-delay: 100ms;
+}
+/* Vlnky na náběžné hraně pásu. */
+.sw-band--1::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 100%;
+  width: 40px;
+  background: repeating-radial-gradient(circle at 0 30px, var(--aquamarine) 0 18px, transparent 19px 60px);
+  background-size: 40px 60px;
+}
+@keyframes sw-pass {
+  from {
+    transform: translate3d(-2900px, 0, 0) skewX(-14deg);
+  }
+  to {
+    transform: translate3d(2400px, 0, 0) skewX(-14deg);
+  }
+}
+.sw-boat {
+  position: absolute;
+  right: 160px;
+  top: 50%;
+  width: 420px;
+  margin-top: -140px;
+  transform: skewX(14deg) rotate(-6deg);
+}
+.sw-kocabka {
+  display: block;
+  width: 100%;
+  color: var(--oxford-blue);
+}
+
+/* --- Lobby: kód vlní, nováček se nalodí ----------------------------------------------- */
+.scr-code-digit {
+  display: inline-block;
+  font-style: normal;
+  animation: fx-digit 3.4s ease-in-out infinite;
+}
+@keyframes fx-digit {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+  }
+  20% {
+    transform: translateY(-14px);
+  }
+  40% {
+    transform: translateY(4px);
+  }
+}
+.scr-qr {
+  position: relative;
+  animation: fx-qr-float 6s ease-in-out infinite;
+}
+.scr-qr::after {
+  content: '';
+  position: absolute;
+  inset: -10px;
+  border-radius: 30px;
+  border: 4px solid var(--aquamarine);
+  opacity: 0;
+  animation: fx-qr-ping 3s ease-out infinite;
+  pointer-events: none;
+}
+@keyframes fx-qr-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-0.6deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(0.6deg);
+  }
+}
+@keyframes fx-qr-ping {
+  0% {
+    transform: scale(0.96);
+    opacity: 0.7;
+  }
+  70%,
+  100% {
+    transform: scale(1.12);
+    opacity: 0;
+  }
+}
+.scr-lobby-title {
+  background: linear-gradient(100deg, var(--white) 0%, var(--white) 40%, var(--aquamarine) 50%, var(--white) 60%, var(--white) 100%);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: fx-title-shine 7s ease-in-out infinite;
+}
+@keyframes fx-title-shine {
+  0%,
+  55% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: 0 0;
+  }
+}
+.scr-crew-chip {
+  position: relative;
+}
+.scr-crew-chip.is-new {
+  background: var(--aquamarine);
+  color: var(--oxford-blue);
+  box-shadow: 0 0 0 4px rgba(106, 234, 202, 0.3), 0 0 40px rgba(106, 234, 202, 0.6);
+  transition:
+    background 600ms,
+    color 600ms,
+    box-shadow 600ms;
+}
+.scr-crew-chip.is-new .scr-bot-tag {
+  color: var(--oxford-blue);
+  border-color: rgba(0, 11, 34, 0.35);
+}
+
+/* Paluba kocábky s posádkou. */
+.scr-deck {
+  position: absolute;
+  bottom: 8px;
+  left: 1250px;
+  width: 340px;
+  z-index: 1;
+  animation:
+    fx-deck-drift 13s ease-in-out infinite alternate,
+    scr-bob 4s ease-in-out infinite;
+}
+@keyframes fx-deck-drift {
+  from {
+    margin-left: -90px;
+  }
+  to {
+    margin-left: 60px;
+  }
+}
+.scr-deck-boat {
+  display: block;
+  width: 100%;
+  color: var(--fog);
+}
+.scr-deck-crew {
+  position: absolute;
+  left: 22%;
+  right: 6%;
+  bottom: 22%;
+  display: flex;
+  justify-content: center;
+  gap: 2px;
+  z-index: 2;
+}
+.scr-deck-sailor {
+  animation: fx-sailor 1.6s ease-in-out infinite;
+}
+.scr-deck-sailor .avatar {
+  box-shadow: 0 0 0 3px var(--oxford-blue);
+  border-radius: 50%;
+}
+@keyframes fx-sailor {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -7px;
+  }
+}
+.scr-deck-bubble {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  margin-bottom: 6px;
+  translate: -50% 0;
+  padding: 12px 22px;
+  border-radius: 20px;
+  background: var(--white);
+  color: var(--oxford-blue);
+  font-size: 26px;
+  font-weight: 600;
+  white-space: nowrap;
+  max-width: 560px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: 0 12px 30px rgba(0, 11, 34, 0.45);
+}
+.scr-deck-bubble::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  margin-left: -12px;
+  border: 12px solid transparent;
+  border-top-color: var(--white);
+}
+
+/* --- Úvod otázky: obří odpočet v pozadí ------------------------------------------------- */
+.scr-intro-ghost {
+  position: absolute;
+  right: 90px;
+  top: 50%;
+  translate: 0 -50%;
+  width: 520px;
+  height: 620px;
+  pointer-events: none;
+}
+.scr-intro-ghost span {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 620px;
+  font-weight: 800;
+  line-height: 1;
+  color: rgba(106, 234, 202, 0.09);
+  -webkit-text-stroke: 4px rgba(106, 234, 202, 0.25);
+}
+.scr-intro.has-image .scr-intro-ghost {
+  display: none;
+}
+.scr-intro-text {
+  position: relative;
+}
+.scr-intro-bar span {
+  background: linear-gradient(90deg, var(--aquamarine), #b8fff0, var(--aquamarine));
+  box-shadow: 0 0 24px rgba(106, 234, 202, 0.7);
+}
+
+/* --- Odpovídání: kormidlo v odpočtu, poslední sekundy pulzují ------------------------------ */
+.scr-countdown-helm {
+  position: absolute;
+  inset: 34px;
+  color: var(--cd-color);
+  opacity: 0.16;
+  transform: rotate(var(--cd-rot, 0deg));
+  transition:
+    transform 300ms linear,
+    color 400ms;
+}
+.scr-countdown-ticks {
+  fill: none;
+  stroke: rgba(206, 213, 228, 0.25);
+  stroke-width: 3;
+  stroke-dasharray: 2 13.5;
+}
+.scr-countdown.is-final {
+  animation: fx-cd-final 1s cubic-bezier(0.2, 0.9, 0.3, 1) infinite;
+}
+.scr-countdown.is-final svg {
+  filter: drop-shadow(0 0 22px rgba(255, 92, 108, 0.75));
+}
+@keyframes fx-cd-final {
+  0% {
+    transform: scale(1.16) rotate(-2deg);
+  }
+  12% {
+    transform: scale(1.02) rotate(2deg);
+  }
+  22% {
+    transform: scale(1.06) rotate(-1deg);
+  }
+  40%,
+  100% {
+    transform: scale(1) rotate(0);
+  }
+}
+.scr-countdown-num.is-pop {
+  animation: fx-num-pop 0.5s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+@keyframes fx-num-pop {
+  from {
+    transform: scale(1.9);
+    opacity: 0.2;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+.scr-countdown-shock {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 8px solid var(--error);
+  animation: fx-shock 0.8s ease-out both;
+  pointer-events: none;
+}
+@keyframes fx-shock {
+  from {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+/* Rudý puls po okrajích plátna každou z posledních pěti vteřin. */
+.scr-final-pulse {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 160px 30px rgba(255, 92, 108, 0.55);
+  animation: fx-final-pulse 1s ease-out both;
+  z-index: 0;
+}
+@keyframes fx-final-pulse {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+/* Celá otázka se na začátku každé z posledních vteřin lehce otřese. */
+.scr-question.is-final .scr-question-head,
+.scr-question.is-final .scr-tiles {
+  animation: fx-tremble 1s linear infinite;
+}
+@keyframes fx-tremble {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  3% {
+    transform: translate3d(-5px, 2px, 0);
+  }
+  6% {
+    transform: translate3d(5px, -2px, 0);
+  }
+  9% {
+    transform: translate3d(-3px, 1px, 0);
+  }
+  12%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+.scr-tile-icon {
+  animation: fx-icon-bob 3.2s ease-in-out infinite;
+  animation-delay: var(--float-delay, 0s);
+}
+@keyframes fx-icon-bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-5deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(5deg);
+  }
+}
+.scr-tile-shine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 220px;
+  background: linear-gradient(100deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.45) 50%, rgba(255, 255, 255, 0) 100%);
+  transform: translateX(-260px) skewX(-18deg);
+  animation: fx-tile-shine 0.9s ease-in-out both;
+  pointer-events: none;
+}
+@keyframes fx-tile-shine {
+  to {
+    transform: translateX(1100px) skewX(-18deg);
+  }
+}
+.scr-answered-num {
+  position: relative;
+}
+
+/* --- Vyhodnocení: tekuté sloupce, správný svítí ------------------------------------------ */
+.scr-reveal {
+  overflow: hidden;
+}
+.scr-col-bar {
+  position: relative;
+}
+/* Hladina na vršku sloupce (vlnka v barvě sloupce, pomalu se přelévá). */
+.scr-col-bar::before {
+  content: '';
+  position: absolute;
+  left: -36px;
+  right: -36px;
+  bottom: calc(100% - 2px);
+  height: 22px;
+  background: inherit;
+  -webkit-mask: var(--wave-url) 0 100% / 36px 22px repeat-x;
+  mask: var(--wave-url) 0 100% / 36px 22px repeat-x;
+  animation: fx-slosh 2.4s linear infinite;
+  pointer-events: none;
+}
+@keyframes fx-slosh {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(36px);
+  }
+}
+.scr-col-bar-wrap {
+  overflow: visible;
+}
+.scr-col.is-dim {
+  transition:
+    opacity 600ms 400ms,
+    transform 800ms 400ms var(--ease-out);
+  transform: translateY(14px);
+}
+.scr-col.is-correct .scr-col-label {
+  position: relative;
+  overflow: hidden;
+  animation: fx-correct-pop 0.7s 0.9s cubic-bezier(0.2, 1.5, 0.4, 1) both;
+}
+.scr-col.is-correct .scr-col-label::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 160px;
+  background: linear-gradient(100deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0));
+  transform: translateX(-200px) skewX(-18deg);
+  animation: fx-label-shine 2.6s 1.2s ease-in-out infinite;
+}
+@keyframes fx-correct-pop {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.09) rotate(-1.2deg);
+  }
+  100% {
+    transform: scale(1.03);
+  }
+}
+@keyframes fx-label-shine {
+  0% {
+    transform: translateX(-200px) skewX(-18deg);
+  }
+  45%,
+  100% {
+    transform: translateX(560px) skewX(-18deg);
+  }
+}
+.scr-col.is-correct .scr-col-bar {
+  animation: fx-correct-glow 1.8s 1s ease-in-out infinite;
+}
+@keyframes fx-correct-glow {
+  0%,
+  100% {
+    filter: brightness(1);
+  }
+  50% {
+    filter: brightness(1.12);
+  }
+}
+.scr-col-check {
+  animation: fx-check 0.6s 1.05s cubic-bezier(0.2, 1.6, 0.4, 1) both;
+}
+@keyframes fx-check {
+  from {
+    transform: scale(0) rotate(-120deg);
+  }
+  to {
+    transform: scale(1) rotate(0);
+  }
+}
+/* Nikdo netrefil: sloupce se zhoupnou jako potápějící se loď. */
+.scr-reveal.is-wipeout .scr-col {
+  animation: fx-sink 1.6s 0.9s ease-in-out both;
+}
+@keyframes fx-sink {
+  0% {
+    transform: translateY(0) rotate(0);
+  }
+  30% {
+    transform: translateY(6px) rotate(-1.5deg);
+  }
+  60% {
+    transform: translateY(12px) rotate(1deg);
+  }
+  100% {
+    transform: translateY(18px) rotate(0);
+  }
+}
+
+/* --- Regata: lodě s trupem a brázdou, vedoucí s korunkou ----------------------------------- */
+.scr-boat-ship {
+  position: relative;
+  flex: none;
+  display: grid;
+  justify-items: center;
+  margin-top: -8px;
+}
+.scr-boat-hull {
+  width: 124px;
+  height: 40px;
+  margin-top: -26px;
+  overflow: visible;
+  filter: drop-shadow(0 4px 0 rgba(0, 11, 34, 0.45));
+}
+.scr-boat-hull circle {
+  fill: rgba(0, 11, 34, 0.55);
+}
+.scr-boat-hull-rim {
+  stroke: var(--oxford-blue);
+  stroke-width: 4;
+  stroke-linecap: round;
+  fill: none;
+}
+.scr-boat-ship .avatar {
+  position: relative;
+  z-index: 0;
+}
+.scr-boat-hull {
+  position: relative;
+  z-index: 1;
+}
+.scr-boat-crown {
+  position: absolute;
+  top: -40px;
+  left: 50%;
+  translate: -50% 0;
+  font-size: 46px;
+  line-height: 1;
+  z-index: 2;
+  animation: fx-crown-bob 2.2s ease-in-out infinite;
+}
+@keyframes fx-crown-bob {
+  0%,
+  100% {
+    transform: rotate(-10deg) translateY(0);
+  }
+  50% {
+    transform: rotate(8deg) translateY(-6px);
+  }
+}
+.scr-boat-wake {
+  position: absolute;
+  right: calc(100% - 40px);
+  top: 50%;
+  width: 360px;
+  height: 26px;
+  margin-top: 14px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(206, 213, 228, 0), rgba(206, 213, 228, 0.18) 55%, rgba(255, 255, 255, 0.6));
+  transform-origin: 100% 50%;
+  animation: fx-wake 2.6s 0.9s var(--ease-out) both;
+  pointer-events: none;
+}
+@keyframes fx-wake {
+  0% {
+    transform: scaleX(0.1);
+    opacity: 0;
+  }
+  30% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleX(0.45);
+    opacity: 0.45;
+  }
+}
+.scr-lane-track {
+  overflow: hidden;
+}
+.scr-lane.is-leader .scr-lane-track {
+  background: linear-gradient(90deg, rgba(15, 35, 77, 0.5), rgba(28, 50, 99, 1) 70%, rgba(255, 209, 102, 0.28));
+  box-shadow:
+    inset 0 0 0 3px rgba(255, 209, 102, 0.7),
+    0 0 40px rgba(255, 209, 102, 0.18);
+}
+.scr-lane.is-leader .scr-lane-rank {
+  color: var(--answer-3);
+  text-shadow: 0 0 30px rgba(255, 209, 102, 0.55);
+}
+/* Předjetí: dráha krátce zabliká a šplouchne. */
+.scr-lane.is-overtake .scr-lane-track::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, rgba(106, 234, 202, 0) 0%, rgba(106, 234, 202, 0.35) 70%, rgba(106, 234, 202, 0) 100%);
+  animation: fx-overtake 1.4s ease-out both;
+  pointer-events: none;
+}
+@keyframes fx-overtake {
+  from {
+    transform: translateX(-100%);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+.scr-change.is-up {
+  animation: fx-bounce-up 0.9s cubic-bezier(0.2, 1.5, 0.4, 1) both;
+}
+@keyframes fx-bounce-up {
+  from {
+    transform: translateY(24px) scale(0.4);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+.scr-callout--streak .flame-icon {
+  display: inline-block;
+  animation: fx-flicker 0.7s ease-in-out infinite alternate;
+}
+
+/* --- Stupně vítězů: reflektory, zlatá záře, korunka ---------------------------------------- */
+.scr-podium-spots {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.scr-spot {
+  position: absolute;
+  top: -80px;
+  width: 420px;
+  height: 1300px;
+  margin-left: -210px;
+  transform-origin: 50% 0;
+  background: linear-gradient(180deg, rgba(255, 243, 196, 0.32), rgba(255, 243, 196, 0.06) 70%, rgba(255, 243, 196, 0));
+  clip-path: polygon(44% 0, 56% 0, 100% 100%, 0 100%);
+  will-change: transform;
+}
+.scr-spot--l {
+  left: 12%;
+  animation: fx-spot-l 3.2s ease-in-out infinite alternate;
+}
+.scr-spot--r {
+  left: 88%;
+  animation: fx-spot-r 2.7s ease-in-out infinite alternate;
+}
+@keyframes fx-spot-l {
+  from {
+    transform: rotate(-35deg);
+  }
+  to {
+    transform: rotate(-5deg);
+  }
+}
+@keyframes fx-spot-r {
+  from {
+    transform: rotate(35deg);
+  }
+  to {
+    transform: rotate(5deg);
+  }
+}
+/* Po vyhlášení vítěze se oba reflektory stočí na střed. */
+.scr-podium.has-winner .scr-spot--l {
+  animation: none;
+  transform: rotate(-31deg);
+  transition: transform 1.2s var(--ease-out);
+}
+.scr-podium.has-winner .scr-spot--r {
+  animation: none;
+  transform: rotate(31deg);
+  transition: transform 1.2s var(--ease-out);
+}
+.scr-podium.is-final .scr-podium-spots {
+  opacity: 0.35;
+  transition: opacity 800ms;
+}
+.scr-podium-rays {
+  position: absolute;
+  left: 50%;
+  top: 470px;
+  width: 1700px;
+  height: 1700px;
+  margin: -850px 0 0 -850px;
+  border-radius: 50%;
+  background: repeating-conic-gradient(from 0deg, rgba(255, 209, 102, 0.17) 0deg 7deg, rgba(255, 209, 102, 0) 7deg 18deg);
+  -webkit-mask: radial-gradient(closest-side, #000 15%, transparent 100%);
+  mask: radial-gradient(closest-side, #000 15%, transparent 100%);
+  opacity: 0;
+  transform: scale(0.4);
+  transition:
+    opacity 900ms,
+    transform 1400ms var(--ease-out);
+  pointer-events: none;
+}
+.scr-podium.has-winner .scr-podium-rays {
+  opacity: 1;
+  transform: scale(1);
+  animation: fx-rays-spin 40s linear infinite;
+}
+.scr-podium.is-final .scr-podium-rays {
+  left: 400px;
+  top: 560px;
+  opacity: 0.55;
+}
+@keyframes fx-rays-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+.scr-stand--1 .scr-stand-block {
+  box-shadow:
+    0 0 60px rgba(106, 234, 202, 0.35),
+    inset 0 6px 0 rgba(255, 255, 255, 0.45);
+  position: relative;
+  overflow: hidden;
+}
+.scr-stand--1 .scr-stand-block::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 140px;
+  left: 0;
+  background: linear-gradient(100deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0));
+  transform: translateX(-200px) skewX(-16deg);
+  animation: fx-label-shine 3.4s 1s ease-in-out infinite;
+}
+.scr-stand--2 .scr-stand-block {
+  background: linear-gradient(180deg, #e6ecf7, var(--mist) 40%, #9aa6bf);
+  color: var(--oxford-blue);
+}
+.scr-stand--3 .scr-stand-block {
+  background: linear-gradient(180deg, #ffbf8a, #e08a4f 45%, #a85a2c);
+  color: var(--oxford-blue);
+}
+.scr-stand-who {
+  position: relative;
+}
+.scr-crown {
+  display: inline-block;
+  filter: drop-shadow(0 0 18px rgba(255, 209, 102, 0.9));
+  position: relative;
+  z-index: 2;
+}
+.scr-winner-halo {
+  position: absolute;
+  left: 50%;
+  top: 100px;
+  width: 300px;
+  height: 300px;
+  margin-left: -150px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 209, 102, 0.55), rgba(255, 209, 102, 0) 100%);
+  animation: fx-halo 2.4s ease-in-out infinite;
+  z-index: -1;
+  pointer-events: none;
+}
+.scr-stand.is-compact .scr-winner-halo {
+  top: 40px;
+  width: 200px;
+  height: 200px;
+  margin-left: -100px;
+}
+@keyframes fx-halo {
+  0%,
+  100% {
+    transform: scale(0.9);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scale(1.15);
+    opacity: 1;
+  }
+}
+.scr-stand--1 .scr-stand-points {
+  color: var(--answer-3);
+}
+
+@keyframes fx-flicker {
+  from {
+    transform: scale(1) rotate(-6deg);
+  }
+  to {
+    transform: scale(1.15) rotate(6deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sw {
+    display: none;
+  }
+  .scr-final-pulse,
+  .scr-countdown-shock,
+  .scr-tile-shine,
+  .scr-boat-wake,
+  .scr-podium-spots {
+    display: none;
+  }
+  .scr-question.is-final .scr-question-head,
+  .scr-question.is-final .scr-tiles,
+  .scr-countdown.is-final {
+    animation: none;
+  }
+}

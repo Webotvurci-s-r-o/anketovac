@@ -1,0 +1,401 @@
+/* Anketovač — noční moře. Tokeny podle docs/brand/BRAND.md. */
+@import '@fontsource/plus-jakarta-sans/latin-400.css';
+@import '@fontsource/plus-jakarta-sans/latin-ext-400.css';
+@import '@fontsource/plus-jakarta-sans/latin-600.css';
+@import '@fontsource/plus-jakarta-sans/latin-ext-600.css';
+@import '@fontsource/plus-jakarta-sans/latin-800.css';
+@import '@fontsource/plus-jakarta-sans/latin-ext-800.css';
+
+:root {
+  --aquamarine: #6aeaca;
+  --oxford-blue: #000b22;
+  --white: #ffffff;
+  --mist: #ced5e4;
+  --fog: #f3f3f3;
+  --deep: #0f234d;
+  --line: #1c3263;
+  --error: #ff5c6c;
+  --sea: #071a3d;
+  --muted: #9fb0cf;
+
+  --answer-1: #6aeaca;
+  --answer-2: #ff7a6b;
+  --answer-3: #ffd166;
+  --answer-4: #a99bff;
+  --answer-5: #6cc4ff;
+  --answer-6: #ff9ed8;
+
+  --radius-lg: 16px;
+  --radius-sm: 8px;
+  --font: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--oxford-blue);
+  color: var(--white);
+  font-family: var(--font);
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#root {
+  min-height: 100dvh;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--aquamarine);
+  outline-offset: 3px;
+}
+
+.num {
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+.muted {
+  color: var(--mist);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* --- Inline SVG (logo, kocábka, symboly odpovědí) --------------------------------- */
+.svg-inline {
+  display: inline-block;
+  line-height: 0;
+}
+.svg-inline svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* --- Tlačítko podle brandkitu: verzálky, šipka v kroužku ---------------------- */
+.btn {
+  --btn-bg: var(--aquamarine);
+  --btn-fg: var(--oxford-blue);
+  --btn-border: var(--aquamarine);
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 52px;
+  padding: 10px 12px 10px 20px;
+  border: 2px solid var(--btn-border);
+  border-radius: var(--radius-sm);
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font-weight: 800;
+  font-size: 15px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  text-align: left;
+  transition:
+    transform 120ms var(--ease-out),
+    filter 120ms;
+  user-select: none;
+}
+.btn:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+.btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.btn .btn-arrow {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+.btn .btn-arrow svg {
+  width: 14px;
+  height: 14px;
+}
+.btn--outline {
+  --btn-bg: transparent;
+  --btn-fg: var(--aquamarine);
+  --btn-border: var(--aquamarine);
+}
+.btn--ghost {
+  --btn-bg: transparent;
+  --btn-fg: var(--white);
+  --btn-border: var(--line);
+}
+.btn--danger {
+  --btn-bg: transparent;
+  --btn-fg: var(--error);
+  --btn-border: color-mix(in srgb, var(--error) 60%, transparent);
+}
+.btn--small {
+  min-height: 38px;
+  padding: 6px 8px 6px 14px;
+  font-size: 13px;
+  gap: 10px;
+}
+.btn--small .btn-arrow {
+  width: 22px;
+  height: 22px;
+}
+.btn--small .btn-arrow svg {
+  width: 10px;
+  height: 10px;
+}
+.btn--block {
+  width: 100%;
+}
+
+/* --- Vlnky: animovaný oddělovač z vlnka.svg ---------------------------------- */
+.waves {
+  --wave-w: 71.411px;
+  --wave-h: 49.875px;
+  --wave-scale: 0.5;
+  --wave-speed: 18s;
+  --wave-tile: calc(var(--wave-w) * var(--wave-scale));
+  height: calc(var(--wave-h) * var(--wave-scale));
+  color: var(--mist);
+}
+/* Posun vlnek přes transform pseudo-elementu (kompozitor, bez překreslování masky každý snímek).
+   `:where` = nulová specificita, ať pozici/přetečení může přebít jakékoli pravidlo komponenty. */
+:where(.waves) {
+  position: relative;
+  overflow: hidden;
+}
+.waves::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--wave-tile) * -4);
+  right: 0;
+  background-color: currentColor;
+  -webkit-mask-image: var(--wave-url);
+  mask-image: var(--wave-url);
+  -webkit-mask-size: var(--wave-tile) 100%;
+  mask-size: var(--wave-tile) 100%;
+  -webkit-mask-repeat: repeat-x;
+  mask-repeat: repeat-x;
+  animation: wave-drift var(--wave-speed) linear infinite;
+  will-change: transform;
+}
+.waves--reverse::before {
+  animation-direction: reverse;
+}
+@keyframes wave-drift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(calc(var(--wave-tile) * 4), 0, 0);
+  }
+}
+
+/* --- Avatar: emoji v barevném kruhu ----------------------------------------- */
+.avatar {
+  --size: 48px;
+  position: relative;
+  flex: none;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--avatar-color, var(--aquamarine));
+  font-size: calc(var(--size) * 0.56);
+  line-height: 1;
+  box-shadow: 0 0 0 calc(var(--size) * 0.05) var(--oxford-blue);
+}
+.avatar--bot {
+  box-shadow:
+    0 0 0 calc(var(--size) * 0.05) var(--oxford-blue),
+    0 0 0 calc(var(--size) * 0.09) color-mix(in srgb, var(--mist) 35%, transparent);
+  filter: saturate(0.7);
+}
+.avatar-emoji {
+  transform: translateY(2%);
+}
+
+/* --- Plamínek série ---------------------------------------------------------- */
+.flame {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--answer-3);
+}
+.flame-icon {
+  display: inline-block;
+  transform-origin: 50% 90%;
+  animation: flicker 1.4s ease-in-out infinite;
+}
+.flame--off {
+  color: var(--muted);
+}
+.flame--off .flame-icon {
+  animation: none;
+  filter: grayscale(1);
+  opacity: 0.5;
+}
+@keyframes flicker {
+  0%,
+  100% {
+    transform: scale(1) rotate(-3deg);
+  }
+  50% {
+    transform: scale(1.1) rotate(3deg);
+  }
+}
+
+/* --- Formuláře (Kapitán, profil) -------------------------------------------- */
+.field {
+  display: grid;
+  gap: 6px;
+}
+.field > span,
+.field-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--mist);
+}
+.input,
+.select,
+.textarea {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 14px;
+  border: 2px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--oxford-blue);
+  color: var(--white);
+  font-size: 16px;
+}
+.textarea {
+  min-height: 120px;
+  resize: vertical;
+  line-height: 1.45;
+}
+.input:focus,
+.select:focus,
+.textarea:focus {
+  border-color: var(--aquamarine);
+  outline: none;
+}
+.input[aria-invalid='true'] {
+  border-color: var(--error);
+}
+
+.card {
+  background: var(--deep);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+}
+
+.error-text {
+  color: var(--error);
+  font-weight: 600;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--line);
+  color: var(--mist);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* --- Banner hlášení z můstku ------------------------------------------------- */
+.announcement {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 20px;
+  border-radius: var(--radius-lg);
+  background: var(--deep);
+  border: 2px solid var(--aquamarine);
+  color: var(--white);
+  font-weight: 800;
+  box-shadow: 0 18px 50px rgba(0, 11, 34, 0.55);
+}
+.announcement--hype {
+  background: var(--aquamarine);
+  color: var(--oxford-blue);
+  border-color: var(--aquamarine);
+}
+.announcement-icon {
+  font-size: 1.3em;
+}
+.announcement-text {
+  line-height: 1.2;
+}

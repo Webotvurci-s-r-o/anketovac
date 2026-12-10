@@ -1,0 +1,510 @@
+/* Arénové hlášky na plátně (CalloutOverlay). Celá choreografie je v CSS a trvá --co-ms (1,8 s). */
+.co {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 75;
+}
+.co-item {
+  --t1: #6aeaca;
+  --t2: #ffffff;
+  --tdeep: #0a5a4a;
+  --cy: 430px; /* svislý střed pásu: nad popisky odpovědí v reveal */
+  position: absolute;
+  inset: 0;
+  animation: co-life var(--co-ms) linear both;
+}
+.co--fire {
+  --t1: #ffd166;
+  --t2: #ff7a6b;
+  --tdeep: #8a1f2a;
+}
+.co--bolt {
+  --t1: #ffffff;
+  --t2: #6cc4ff;
+  --tdeep: #123f7a;
+}
+.co--sea,
+.co--start {
+  --t1: #ffffff;
+  --t2: #6aeaca;
+  --tdeep: #0b4a4a;
+}
+.co--gold {
+  --t1: #fff3c4;
+  --t2: #ffd166;
+  --tdeep: #7a4a00;
+}
+.co--storm {
+  --t1: #ffffff;
+  --t2: #ff9ed8;
+  --tdeep: #3b1f6e;
+}
+@keyframes co-life {
+  0% {
+    opacity: 0;
+  }
+  3% {
+    opacity: 1;
+  }
+  86% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Záblesk při nárazu. */
+.co-flash {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(60% 60% at 50% 40%, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.25) 60%, rgba(255, 255, 255, 0) 100%);
+  opacity: 0;
+  animation: co-flash var(--co-ms) ease-out both;
+}
+@keyframes co-flash {
+  0% {
+    opacity: 0;
+  }
+  5% {
+    opacity: 0.75;
+  }
+  18% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Tmavý pás pod nápisem — čitelnost z dálky na jakémkoli pozadí. */
+.co-band {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--cy) - 190px);
+  height: 380px;
+  background: linear-gradient(180deg, rgba(0, 11, 34, 0) 0%, rgba(0, 11, 34, 0.86) 18%, rgba(0, 11, 34, 0.9) 82%, rgba(0, 11, 34, 0) 100%);
+  transform-origin: 50% 50%;
+  animation: co-band var(--co-ms) cubic-bezier(0.22, 1, 0.36, 1) both;
+  overflow: hidden;
+}
+.co-band::before,
+.co-band::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: linear-gradient(90deg, transparent, var(--t2) 20%, var(--t1) 50%, var(--t2) 80%, transparent);
+  box-shadow: 0 0 24px var(--t2);
+}
+.co-band::before {
+  top: 54px;
+}
+.co-band::after {
+  bottom: 54px;
+}
+.co-band-stripes {
+  position: absolute;
+  top: 60px;
+  bottom: 60px;
+  left: -200px;
+  right: -200px;
+  background: repeating-linear-gradient(-60deg, transparent 0 46px, color-mix(in srgb, var(--t2) 14%, transparent) 46px 70px);
+  animation: co-stripes var(--co-ms) linear both;
+}
+@keyframes co-band {
+  0% {
+    transform: scaleY(0);
+  }
+  7% {
+    transform: scaleY(1.08);
+  }
+  12% {
+    transform: scaleY(1);
+  }
+  86% {
+    transform: scaleY(1);
+  }
+  100% {
+    transform: scaleY(0.2);
+  }
+}
+@keyframes co-stripes {
+  from {
+    transform: translate3d(-80px, 0, 0);
+  }
+  to {
+    transform: translate3d(120px, 0, 0);
+  }
+}
+
+/* Rázová vlna. */
+.co-ring {
+  position: absolute;
+  left: 50%;
+  top: var(--cy);
+  width: 300px;
+  height: 300px;
+  margin: -150px 0 0 -150px;
+  border-radius: 50%;
+  border: 14px solid var(--t2);
+  opacity: 0;
+  animation: co-ring var(--co-ms) cubic-bezier(0.1, 0.8, 0.3, 1) both;
+}
+@keyframes co-ring {
+  0% {
+    transform: scale(0.2);
+    opacity: 0;
+  }
+  4% {
+    opacity: 0.9;
+  }
+  34% {
+    transform: scale(6);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(6);
+    opacity: 0;
+  }
+}
+
+/* Střepy rozletující se od středu. */
+.co-shards i {
+  position: absolute;
+  left: 50%;
+  top: var(--cy);
+  width: 34px;
+  height: 14px;
+  margin: -7px 0 0 -17px;
+  border-radius: 3px;
+  background: var(--t1);
+  box-shadow: 0 0 14px var(--t2);
+  opacity: 0;
+  animation: co-shard var(--co-ms) cubic-bezier(0.15, 0.85, 0.35, 1) both;
+}
+.co-shards i:nth-child(even) {
+  background: var(--t2);
+  width: 22px;
+  height: 22px;
+  margin: -11px 0 0 -11px;
+  border-radius: 50%;
+}
+@keyframes co-shard {
+  0% {
+    transform: rotate(var(--a)) translateX(60px) scale(0.4);
+    opacity: 0;
+  }
+  4% {
+    opacity: 1;
+  }
+  40% {
+    transform: rotate(var(--a)) translateX(var(--dist)) scale(1);
+    opacity: 0;
+  }
+  100% {
+    transform: rotate(var(--a)) translateX(var(--dist)) scale(1);
+    opacity: 0;
+  }
+}
+
+/* Obsah: ikona, obří nápis, jméno. */
+.co-content {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: var(--cy);
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.co-icon {
+  font-size: 96px;
+  line-height: 1;
+  margin-bottom: -18px;
+  filter: drop-shadow(0 8px 0 rgba(0, 11, 34, 0.6));
+  animation: co-icon var(--co-ms) cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  position: relative;
+  z-index: 2;
+}
+@keyframes co-icon {
+  0% {
+    transform: translateY(-260px) rotate(-40deg) scale(0.4);
+    opacity: 0;
+  }
+  10% {
+    transform: translateY(0) rotate(10deg) scale(1.15);
+    opacity: 1;
+  }
+  16% {
+    transform: translateY(0) rotate(-4deg) scale(1);
+  }
+  50% {
+    transform: translateY(-8px) rotate(3deg) scale(1.04);
+  }
+  86% {
+    transform: translateY(0) rotate(0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-60px) scale(0.8);
+    opacity: 0;
+  }
+}
+.co-title {
+  position: relative;
+  margin: 0;
+  max-width: 1840px;
+  font-size: var(--co-size);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--t1);
+  text-shadow:
+    0 4px 0 var(--t2),
+    0 9px 0 var(--tdeep),
+    0 16px 0 rgba(0, 11, 34, 0.7),
+    0 0 60px color-mix(in srgb, var(--t2) 60%, transparent);
+  animation: co-slam var(--co-ms) cubic-bezier(0.2, 0.9, 0.3, 1) both;
+  will-change: transform, opacity;
+}
+/* Chromatická aberace: korálová a nebeská kopie nápisu za ním, při nárazu se rozjedou a „glitchují“. */
+.co-title::before,
+.co-title::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  text-shadow: none;
+  opacity: 0.85;
+  pointer-events: none;
+}
+.co-title::before {
+  color: #ff5c6c;
+  animation: co-ab-r var(--co-ms) steps(1, end) both;
+}
+.co-title::after {
+  color: #4fd1e8;
+  animation: co-ab-c var(--co-ms) steps(1, end) both;
+}
+@keyframes co-slam {
+  0% {
+    transform: scale(3.2) skewX(-10deg);
+    opacity: 0;
+  }
+  6% {
+    transform: scale(0.9) skewX(-10deg);
+    opacity: 1;
+  }
+  10% {
+    transform: scale(1.06) skewX(-7deg);
+  }
+  14% {
+    transform: scale(0.98) skewX(-8deg);
+  }
+  18% {
+    transform: scale(1) skewX(-8deg);
+  }
+  84% {
+    transform: scale(1.04) skewX(-8deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.25) skewX(-8deg) translateY(-20px);
+    opacity: 0;
+  }
+}
+@keyframes co-ab-r {
+  0% {
+    transform: translate(-26px, 4px);
+    clip-path: inset(0 0 0 0);
+  }
+  5% {
+    transform: translate(-18px, -6px);
+    clip-path: inset(10% 0 55% 0);
+  }
+  8% {
+    transform: translate(14px, 3px);
+    clip-path: inset(60% 0 8% 0);
+  }
+  11% {
+    transform: translate(-10px, 0);
+    clip-path: inset(30% 0 30% 0);
+  }
+  14% {
+    transform: translate(-6px, 2px);
+    clip-path: inset(0 0 0 0);
+  }
+  20% {
+    transform: translate(-4px, 0);
+  }
+  60% {
+    transform: translate(-5px, 1px);
+    clip-path: inset(0 0 0 0);
+  }
+  62% {
+    transform: translate(10px, -2px);
+    clip-path: inset(45% 0 35% 0);
+  }
+  64% {
+    transform: translate(-4px, 0);
+    clip-path: inset(0 0 0 0);
+  }
+  100% {
+    transform: translate(-4px, 0);
+  }
+}
+@keyframes co-ab-c {
+  0% {
+    transform: translate(26px, -4px);
+    clip-path: inset(0 0 0 0);
+  }
+  5% {
+    transform: translate(18px, 6px);
+    clip-path: inset(50% 0 12% 0);
+  }
+  8% {
+    transform: translate(-14px, -3px);
+    clip-path: inset(5% 0 65% 0);
+  }
+  11% {
+    transform: translate(10px, 0);
+    clip-path: inset(25% 0 40% 0);
+  }
+  14% {
+    transform: translate(6px, -2px);
+    clip-path: inset(0 0 0 0);
+  }
+  20% {
+    transform: translate(4px, 0);
+  }
+  60% {
+    transform: translate(5px, -1px);
+  }
+  62% {
+    transform: translate(-10px, 2px);
+    clip-path: inset(15% 0 60% 0);
+  }
+  64% {
+    transform: translate(4px, 0);
+    clip-path: inset(0 0 0 0);
+  }
+  100% {
+    transform: translate(4px, 0);
+  }
+}
+.co-sub {
+  margin: 34px 0 0;
+  padding: 10px 34px 12px;
+  border-radius: 999px;
+  background: var(--t2);
+  color: var(--oxford-blue);
+  font-size: 58px;
+  font-weight: 800;
+  line-height: 1.05;
+  max-width: 1500px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  box-shadow:
+    0 8px 0 var(--tdeep),
+    0 20px 50px rgba(0, 0, 0, 0.45);
+  animation: co-sub var(--co-ms) cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+@keyframes co-sub {
+  0%,
+  9% {
+    transform: translateX(380px) rotate(4deg) scale(0.7);
+    opacity: 0;
+  }
+  17% {
+    transform: translateX(-12px) rotate(-2deg) scale(1.03);
+    opacity: 1;
+  }
+  22% {
+    transform: translateX(0) rotate(-2deg) scale(1);
+  }
+  86% {
+    transform: translateX(0) rotate(-2deg) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(-200px) rotate(-2deg);
+    opacity: 0;
+  }
+}
+
+/* Otřes scény při nárazu (data-shake nastavuje CalloutOverlay na .scr-stage). */
+.scr-stage[data-shake] .scr-shaker {
+  animation: co-shake 480ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+.scr-stage[data-shake='hard'] .scr-shaker {
+  animation-name: co-shake-hard;
+}
+@keyframes co-shake {
+  10%,
+  90% {
+    transform: translate3d(-3px, 1px, 0);
+  }
+  20%,
+  80% {
+    transform: translate3d(6px, -2px, 0);
+  }
+  30%,
+  50%,
+  70% {
+    transform: translate3d(-9px, 2px, 0);
+  }
+  40%,
+  60% {
+    transform: translate3d(9px, -1px, 0);
+  }
+}
+@keyframes co-shake-hard {
+  10%,
+  90% {
+    transform: translate3d(-5px, 3px, 0) rotate(-0.2deg);
+  }
+  20%,
+  80% {
+    transform: translate3d(10px, -4px, 0) rotate(0.3deg);
+  }
+  30%,
+  50%,
+  70% {
+    transform: translate3d(-16px, 4px, 0) rotate(-0.4deg);
+  }
+  40%,
+  60% {
+    transform: translate3d(16px, -3px, 0) rotate(0.4deg);
+  }
+}
+
+/* Omezený pohyb: žádný záblesk, střepy ani glitch — jen pás s nápisem. */
+.co--reduced .co-flash,
+.co--reduced .co-ring,
+.co--reduced .co-shards,
+.co--reduced .co-title::before,
+.co--reduced .co-title::after {
+  display: none;
+}
+.co--reduced .co-title {
+  transform: skewX(-8deg);
+}
+/* Globální pravidlo pro omezený pohyb zkrátí animace na 0 ms a výplň „both“ by nechala nápis v koncovém
+   (průhledném) stavu — proto animace úplně vypnout, nápis pak prostě 1,8 s stojí. */
+.co--reduced .co-item,
+.co--reduced .co-band,
+.co--reduced .co-band-stripes,
+.co--reduced .co-icon,
+.co--reduced .co-title,
+.co--reduced .co-sub {
+  animation: none;
+}

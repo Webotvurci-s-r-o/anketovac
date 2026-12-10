@@ -1,0 +1,251 @@
+/* Plátno: sabotáže (SabotageFx) a trest pro posledního (PunishmentView). Samostatný soubor, ať se nepere se screen.css. */
+
+/* --- výstřel ----------------------------------------------------------------- */
+.mech-fx {
+  position: absolute;
+  top: 330px; /* pod nadpisem otázky, ať ho banner nezakrývá */
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 40;
+}
+
+.mech-fx-card {
+  display: grid;
+  grid-template-columns: 220px 360px 220px;
+  align-items: center;
+  gap: 8px;
+  padding: 22px 30px;
+  border-radius: 16px;
+  background: var(--deep);
+  border: 3px solid var(--answer-2);
+  box-shadow: 0 20px 60px rgb(0 0 0 / 0.55), 0 0 0 8px rgb(255 122 107 / 0.15);
+}
+
+.mech-fx-who {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.mech-fx-name {
+  max-width: 100%;
+  font-size: 30px;
+  font-weight: 800;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mech-fx-mid {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.mech-fx-title {
+  font-size: 46px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--answer-2);
+}
+
+.mech-fx-track {
+  position: relative;
+  width: 340px;
+  height: 60px;
+}
+
+.mech-fx-ball {
+  position: absolute;
+  left: 50%;
+  top: 28px;
+  margin-left: -14px;
+  font-size: 28px;
+  line-height: 1;
+  color: var(--mist);
+}
+
+.mech-fx-boom {
+  position: absolute;
+  right: -6px;
+  top: 4px;
+  font-size: 44px;
+}
+
+.mech-fx-card--blocked .mech-fx-boom,
+.mech-fx-card--reflected .mech-fx-boom {
+  right: -30px;
+  top: -6px;
+}
+.mech-fx-card--blocked .mech-fx-effect,
+.mech-fx-card--reflected .mech-fx-effect {
+  color: var(--aquamarine);
+  font-weight: 800;
+}
+.mech-fx-effect {
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--mist);
+}
+
+/* --- trest ----------------------------------------------------------------------- */
+.mech-pun {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 70px 110px 0;
+  overflow: hidden;
+}
+
+.mech-pun-kicker {
+  margin: 0 0 30px;
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--aquamarine);
+}
+
+.mech-pun-card {
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  align-items: center;
+  gap: 60px;
+  width: 100%;
+  max-width: 1640px;
+  padding: 56px 64px;
+  border-radius: 16px;
+  background: var(--deep);
+  border: 2px solid var(--line);
+}
+
+.mech-pun-who {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  min-width: 0;
+}
+
+.mech-pun-name {
+  margin: 0;
+  max-width: 100%;
+  font-size: 56px;
+  font-weight: 800;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mech-pun-body {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  min-width: 0;
+}
+
+.mech-pun-task {
+  margin: 0;
+  font-size: 64px;
+  font-weight: 800;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.mech-pun-cta {
+  margin: 0 0 18px;
+  font-size: 32px;
+  font-weight: 600;
+  color: var(--mist);
+}
+
+.mech-pun-bars {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 24px;
+}
+
+.mech-pun-bar {
+  font-size: 64px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.mech-pun-meter {
+  position: relative;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--error);
+  overflow: hidden;
+}
+
+.mech-pun-meter span {
+  position: absolute;
+  inset: 0;
+  background: var(--aquamarine);
+  transform-origin: left;
+  transition: transform 0.4s var(--ease-out);
+}
+
+.mech-pun-meta {
+  margin: 18px 0 0;
+  font-size: 28px;
+  color: var(--muted);
+}
+
+.mech-pun-result {
+  align-self: flex-start;
+  display: flex;
+  flex-direction: column;
+  max-width: 100%;
+  width: fit-content;
+  margin-top: 8px;
+  padding: 16px 36px 32px;
+  border: 8px solid currentColor;
+  border-radius: 16px;
+  font-size: 68px;
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.mech-pun-result-main {
+  white-space: normal;
+  text-wrap: balance;
+  line-height: 1.05;
+}
+
+.mech-pun-result.is-pass {
+  color: var(--aquamarine);
+}
+
+.mech-pun-result.is-fail {
+  color: var(--error);
+}
+
+.mech-pun-result-sub {
+  margin-top: 12px;
+  font-size: 32px;
+  font-weight: 600;
+  text-transform: none;
+  color: var(--mist);
+}
+
+.mech-pun-sea {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  opacity: 0.6;
+}

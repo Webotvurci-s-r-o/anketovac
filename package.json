@@ -1,0 +1,59 @@
+{
+  "name": "anketovac",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Živá kvízová hra pro Webotvůrce — ovladatelná lidmi i AI agenty",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "bin": {
+    "anketovac": "bin/anketovac.js"
+  },
+  "scripts": {
+    "start": "node src/server/index.ts",
+    "dev": "node scripts/dev.ts",
+    "build": "vite build",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:unit": "vitest run tests/unit",
+    "test:integration": "vitest run tests/integration",
+    "test:e2e": "playwright test",
+    "load": "node scripts/load.ts",
+    "audio:generate": "node scripts/generate-audio.ts",
+    "mcp": "node src/mcp/stdio.ts",
+    "cli": "node bin/anketovac.js",
+    "images:generate": "node scripts/generate-images.ts",
+    "setup": "node scripts/setup.ts",
+    "prod": "npm run build && NODE_ENV=production node src/server/index.ts"
+  },
+  "dependencies": {
+    "@fastify/rate-limit": "^10.3.0",
+    "@fastify/static": "^9.3.0",
+    "@fastify/swagger": "^9.9.6",
+    "@fastify/swagger-ui": "^5.2.6",
+    "@fontsource/plus-jakarta-sans": "^5.3.1",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "fastify": "^5.12.8",
+    "fastify-type-provider-zod": "^7.0.0",
+    "motion": "^12.43.0",
+    "qrcode": "^1.5.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "socket.io": "^4.8.4",
+    "socket.io-client": "^4.8.4",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^26.6.11",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "vitest": "^4.1.12"
+  }
+}

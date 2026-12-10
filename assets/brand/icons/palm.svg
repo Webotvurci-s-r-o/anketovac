@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+  <title>Palma</title>
+  <path d="M20 40C25 32 28 24 27 17 M28 40C27 32 29 24 27 17 M24 30L27.8 31 M26 24L28 25"/>
+  <path d="M27 17C21 7 12 8 6 16C14 12 21 14 27 17Z M27 17C20 12 12 17 10 26C17 20 21 18 27 17Z"/>
+  <path d="M27 17C27 7 34 4 41 8C34 9 31 12 27 17Z M27 17C34 11 41 15 43 23C36 18 32 17 27 17Z M27 17C33 18 36 24 32 30C32 23 30 20 27 17Z"/>
+  <path d="M7 43Q12 39 20 40 M28 40Q36 39 41 43 M7 43H41"/>
+</svg>

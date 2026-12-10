@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+  <title>Kormidlo</title>
+  <circle cx="24" cy="24" r="14"/>
+  <circle cx="24" cy="24" r="10"/>
+  <circle cx="24" cy="24" r="4.5"/>
+  <path d="M24 3.5V10 M24 38V44.5 M3.5 24H10 M38 24H44.5 M9.5 9.5L14.1 14.1 M33.9 33.9L38.5 38.5 M9.5 38.5L14.1 33.9 M33.9 14.1L38.5 9.5"/>
+  <path d="M24 14V19.5 M24 28.5V34 M14 24H19.5 M28.5 24H34 M16.93 16.93L20.82 20.82 M27.18 27.18L31.07 31.07 M16.93 31.07L20.82 27.18 M27.18 20.82L31.07 16.93"/>
+</svg>

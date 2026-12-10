@@ -1,0 +1,22 @@
+# Nic tajného ani lokálního do image.
+.env
+.env.*
+!.env.example
+data/
+*.db
+*.db-*
+*.xlsx
+# Soukromé kvízy a podklady nikdy do image (vlastní kvízy se připojují jako volume, viz README → Docker).
+quizzes/private/
+quizzes/**/*.xlsx
+test-results/
+playwright-report/
+.claude/
+.git/
+.github/
+node_modules/
+dist/
+*.log
+.DS_Store
+brandkit_webotvurci.pdf
+docs/brand/*.pdf

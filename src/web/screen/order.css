@@ -1,0 +1,91 @@
+/* Plátno — otázka „Seřaď odpovědi“ (order). */
+.scr-order {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 0;
+}
+.scr-order-axis {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+  margin-bottom: 14px;
+}
+.scr-order-axis strong {
+  color: var(--aquamarine);
+}
+.scr-order-list {
+  flex: 1;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 0;
+}
+.scr-order-item {
+  flex: 1 1 0;
+  max-height: 120px;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 10px 32px 10px 14px;
+  border-radius: 22px;
+  border: 3px solid color-mix(in srgb, var(--item-color) 60%, transparent);
+  background: var(--deep);
+  color: var(--white);
+  font-size: 40px;
+  font-weight: 800;
+  line-height: 1.15;
+}
+.scr-order-item.is-sorted {
+  background: var(--item-color);
+  border-color: var(--item-color);
+  color: var(--oxford-blue);
+}
+.scr-order-badge {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: var(--item-color);
+  color: var(--oxford-blue);
+  font-size: 40px;
+  font-weight: 800;
+}
+.scr-order-item.is-sorted .scr-order-badge {
+  background: var(--oxford-blue);
+  color: var(--white);
+}
+.scr-order-text {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.scr-order-hits {
+  flex: none;
+  font-size: 26px;
+  font-weight: 700;
+  opacity: 0.8;
+}
+.scr-order-stats {
+  font-size: 30px;
+  font-weight: 600;
+}
+.scr-order-stats strong {
+  color: var(--aquamarine);
+}
+.scr-order--6 .scr-order-item {
+  font-size: 34px;
+}
+.scr-order--6 .scr-order-badge {
+  width: 60px;
+  height: 60px;
+  font-size: 34px;
+}

@@ -1,0 +1,65 @@
+# Anketovač v Dockeru.
+#   docker compose up -d                      → aplikace na http://127.0.0.1:3000 (jen tento stroj)
+#   docker compose --profile tunnel up -d     → + pojmenovaný Cloudflare tunel (vlastní doména, CLOUDFLARE_TUNNEL_TOKEN)
+# Proměnné se berou z .env vedle tohoto souboru (viz .env.example). Data (SQLite, vygenerovaný admin token) jsou ve volume.
+# Admin token: `docker compose exec app cat /app/data/admin-token` (pokud jsi nenastavil ADMIN_TOKEN).
+#
+# Hra v místní síti (LAN) bez tunelu: v .env nastav HOST_BIND=0.0.0.0 → port se zveřejní na všech rozhraních stroje.
+# S tunelem to nedělej: origin by byl dostupný i mimo tunel.
+
+services:
+  app:
+    build: .
+    image: anketovac:latest
+    restart: unless-stopped
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      DB_PATH: /app/data/anketovac.db
+      ADMIN_TOKEN_FILE: /app/data/admin-token
+      # Tunel běží jako samostatná služba `cloudflared` níž, ne uvnitř aplikace.
+      TUNNEL: "off"
+      # Věř jen konkrétní adrese kontejneru cloudflared (pevná IP v síti `tunnel`), ne celým privátním rozsahům:
+      # CF-Connecting-IP / X-Forwarded-For od kohokoli jiného (LAN, jiné kontejnery) se zahodí.
+      TRUST_PROXY: ${TRUST_PROXY:-172.31.250.2}
+      PUBLIC_URL: ${PUBLIC_URL:-}
+    ports:
+      # Výchozí jen loopback: veřejný přístup jde přes tunel, LAN viz HOST_BIND nahoře.
+      - "${HOST_BIND:-127.0.0.1}:${HOST_PORT:-3000}:3000"
+    networks:
+      - default
+      - tunnel
+    volumes:
+      - anketovac-data:/app/data
+      # Vlastní kvízy (volitelné, mimo image): - ./quizzes:/app/quizzes:ro
+    stop_grace_period: 20s
+
+  cloudflared:
+    # Připnutá verze; aktualizuj řízeně (https://github.com/cloudflare/cloudflared/releases).
+    image: cloudflare/cloudflared:2026.11.1
+    profiles: ["tunnel"]
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run
+    environment:
+      # Token z Cloudflare Zero Trust → Networks → Tunnels. V dashboardu nastav Public hostname → Service: http://app:3000
+      TUNNEL_TOKEN: ${CLOUDFLARE_TUNNEL_TOKEN:-}
+    networks:
+      tunnel:
+        # Pevná adresa = jediný důvěryhodný proxy pro aplikaci (TRUST_PROXY výše). Při změně podsítě uprav obojí.
+        ipv4_address: ${CLOUDFLARED_IP:-172.31.250.2}
+    depends_on:
+      app:
+        condition: service_healthy
+
+networks:
+  # Izolovaná síť jen pro app ↔ cloudflared (malá podsíť; když koliduje s tvou sítí, změň TUNNEL_SUBNET, CLOUDFLARED_IP a TRUST_PROXY).
+  tunnel:
+    ipam:
+      config:
+        - subnet: ${TUNNEL_SUBNET:-172.31.250.0/29}
+
+volumes:
+  anketovac-data:

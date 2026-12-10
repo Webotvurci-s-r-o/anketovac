@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+  <title>Kompas</title>
+  <circle cx="24" cy="24" r="19"/>
+  <circle cx="24" cy="24" r="15.5"/>
+  <path d="M24 8.5V12 M36 24H39.5 M24 36V39.5 M8.5 24H12"/>
+  <path d="M34 14L28 28L14 34L20 20Z"/>
+  <circle cx="24" cy="24" r="2.25"/>
+</svg>

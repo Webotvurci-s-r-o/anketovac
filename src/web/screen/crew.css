@@ -1,0 +1,497 @@
+/* Plátno (1920×1080) — posádky, kapitánský rozkaz, Král moří. */
+
+/* --- Lobby: hlasování --- */
+.cr-vote {
+  display: grid;
+  gap: 10px;
+  margin-top: 28px;
+  padding: 18px 24px;
+  max-width: 820px;
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--deep) 85%, transparent);
+  border: 2px solid var(--line);
+}
+.cr-vote-q {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--mist);
+}
+.cr-vote-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 18px;
+  font-size: 30px;
+  font-weight: 800;
+}
+.cr-vote-side b {
+  color: var(--aquamarine);
+  font-size: 40px;
+}
+.cr-vote-side--solo b {
+  color: var(--answer-4);
+}
+.cr-vote-meter {
+  height: 22px;
+  border-radius: 99px;
+  background: var(--answer-4);
+  overflow: hidden;
+}
+.cr-vote-meter span {
+  display: block;
+  height: 100%;
+  background: var(--aquamarine);
+}
+.cr-vote--fixed {
+  grid-auto-flow: column;
+  justify-content: start;
+  align-items: center;
+  gap: 18px;
+}
+.cr-vote--fixed b {
+  display: block;
+  font-size: 34px;
+}
+.cr-vote--fixed small {
+  font-size: 22px;
+  color: var(--mist);
+}
+
+/* --- Pravidla: odhalení posádek a ilustrace --- */
+.cr-reveal {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  width: 100%;
+}
+.cr-reveal-team {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 6px;
+  padding: 14px 12px 16px;
+  border-radius: 24px;
+  border: 4px solid var(--crew);
+  background: color-mix(in srgb, var(--crew) 14%, var(--oxford-blue));
+}
+.cr-reveal-name {
+  font-size: 40px;
+  font-weight: 800;
+  color: var(--crew);
+}
+.cr-reveal-members {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 14px;
+  font-size: 22px;
+  font-weight: 600;
+}
+.cr-reveal-members li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.cr-reveal.is-many .cr-reveal-name {
+  font-size: 32px;
+}
+.cr-reveal.is-many .cr-reveal-members {
+  font-size: 19px;
+}
+
+.cr-illu {
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+}
+.cr-illu-row {
+  display: flex;
+  gap: 24px;
+  align-items: flex-end;
+  justify-content: center;
+}
+.cr-illu-caption {
+  margin: 0;
+  font-size: 34px;
+  font-weight: 800;
+  color: var(--aquamarine);
+}
+.cr-illu-pu {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  font-size: 30px;
+}
+.cr-illu-orders {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  max-width: 680px;
+}
+.cr-illu-order {
+  padding: 10px 20px;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--answer-3) 18%, var(--deep));
+  border: 2px solid var(--answer-3);
+  font-size: 28px;
+  font-weight: 800;
+}
+.cr-decree {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 18px 36px;
+  border-radius: 24px;
+  background: #f7e7c4;
+  color: var(--oxford-blue);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+  font-size: 40px;
+}
+.cr-decree-icon {
+  font-size: 64px;
+}
+
+/* --- Regata posádek --- */
+.cr-best {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 22px;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--answer-3) 16%, var(--deep));
+  border: 2px solid var(--answer-3);
+  font-size: 30px;
+}
+.cr-best-label {
+  font-size: 20px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--answer-3);
+}
+.cr-lanes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex: 1;
+  display: grid;
+  gap: 16px;
+  grid-auto-rows: minmax(0, 1fr);
+  max-height: 860px;
+}
+.cr-lanes.is-2 {
+  grid-auto-rows: minmax(0, 300px);
+  align-content: center;
+}
+.cr-regata.has-order .cr-lanes {
+  flex: none;
+  height: 600px;
+  max-height: 600px;
+  align-content: start;
+  grid-auto-rows: minmax(0, 1fr);
+}
+.cr-regata.has-order .cr-lanes.is-2 {
+  grid-auto-rows: minmax(0, 270px);
+}
+.cr-lane {
+  display: grid;
+  grid-template-columns: 90px 1fr 260px;
+  align-items: center;
+  gap: 20px;
+  min-height: 0;
+}
+.cr-lane-rank {
+  font-size: 64px;
+  color: var(--mist);
+  text-align: right;
+}
+.cr-lane.is-leader .cr-lane-rank {
+  color: var(--crew);
+}
+.cr-lane-track {
+  position: relative;
+  height: 100%;
+  border-radius: 20px;
+  background: linear-gradient(90deg, rgba(15, 35, 77, 0.4), color-mix(in srgb, var(--crew) 22%, rgba(15, 35, 77, 0.95)));
+  border: 3px solid color-mix(in srgb, var(--crew) 55%, transparent);
+  overflow: hidden;
+}
+.cr-lane.is-leader .cr-lane-track {
+  box-shadow:
+    inset 0 0 0 3px var(--crew),
+    0 0 40px color-mix(in srgb, var(--crew) 35%, transparent);
+}
+.cr-lane-water {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  opacity: 0.6;
+}
+.cr-ship {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  max-width: 96%;
+}
+.cr-ship-label {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.cr-ship-name {
+  font-size: 40px;
+  font-weight: 800;
+  color: var(--crew);
+  white-space: nowrap;
+}
+.cr-ship-members {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  font-size: 21px;
+  color: var(--mist);
+  max-width: 900px;
+}
+.cr-member i {
+  font-style: normal;
+  color: var(--white);
+  opacity: 0.75;
+}
+.cr-lane-points {
+  display: grid;
+  justify-items: end;
+  font-size: 56px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.cr-lane-points small {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--mist);
+}
+.cr-lane-points .is-up {
+  color: var(--aquamarine);
+}
+.cr-lane-points .is-down {
+  color: var(--answer-2);
+}
+
+/* --- Kapitánský rozkaz --- */
+/* Sólo regata: spodní tabulku a hlášky by panel rozkazu stejně zakryl. */
+.scr-stage:has(.cr-order-layer) .scr-regata-bottom {
+  visibility: hidden;
+}
+.cr-order-layer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 40px;
+  z-index: 30;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+.cr-order-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  min-width: 1100px;
+  max-width: 1600px;
+  padding: 28px 44px 28px 200px;
+  border-radius: 32px;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--answer-3) 26%, var(--deep)), var(--oxford-blue));
+  border: 4px solid var(--answer-3);
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, 0.6),
+    0 0 80px color-mix(in srgb, var(--answer-3) 30%, transparent);
+}
+.cr-order-crown {
+  position: absolute;
+  left: 28px;
+  top: 50%;
+  margin-top: -75px;
+}
+.cr-order-sticker {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  margin-top: -100px;
+}
+.cr-order-card--chosen {
+  padding-left: 230px;
+}
+.cr-order-main {
+  flex: 1;
+  display: grid;
+  gap: 10px;
+}
+.cr-order-kicker {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--answer-3);
+}
+.cr-order-title {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0;
+  font-size: 48px;
+  font-weight: 800;
+}
+.cr-order-title--big {
+  font-size: 76px;
+  letter-spacing: -0.02em;
+}
+.cr-order-text {
+  margin: 0;
+  font-size: 32px;
+  color: var(--mist);
+}
+.cr-order-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.cr-order-option {
+  padding: 8px 20px;
+  border-radius: 99px;
+  background: var(--sea);
+  border: 2px solid var(--line);
+  font-size: 28px;
+  font-weight: 700;
+}
+.cr-order-left {
+  display: grid;
+  place-items: center;
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  border: 6px solid var(--answer-3);
+  font-size: 72px;
+  font-weight: 800;
+}
+.cr-order-left.is-urgent {
+  border-color: var(--answer-2);
+  color: var(--answer-2);
+  animation: cr-pulse 0.5s ease-in-out infinite alternate;
+}
+@keyframes cr-pulse {
+  to {
+    transform: scale(1.08);
+  }
+}
+
+.cr-order-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 22px;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--answer-3) 20%, var(--deep));
+  border: 3px solid var(--answer-3);
+  font-size: 30px;
+}
+.cr-order-badge.is-big {
+  padding: 10px 28px 10px 12px;
+  border-radius: 28px;
+}
+.cr-order-badge span {
+  display: grid;
+}
+.cr-order-badge small {
+  font-size: 18px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--answer-3);
+}
+.cr-order-badge .cr-order-badge-text {
+  font-size: 22px;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--mist);
+}
+
+/* --- Stupně a Král moří --- */
+.cr-stand-who .scr-stand-name {
+  color: var(--crew);
+}
+.cr-stand-members {
+  display: block;
+  max-width: 380px;
+  font-size: 20px;
+  color: var(--mist);
+  text-align: center;
+}
+.cr-king {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 14px 24px;
+  border-radius: 24px;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--answer-3) 22%, var(--deep)), var(--oxford-blue));
+  border: 3px solid var(--answer-3);
+}
+.cr-king-main {
+  display: grid;
+  gap: 4px;
+}
+.cr-king-kicker {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--answer-3);
+}
+.cr-king-name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 40px;
+  font-weight: 800;
+}
+.cr-king-decree {
+  margin: 0;
+  font-size: 24px;
+  color: var(--mist);
+}
+.cr-king.is-compact .cr-king-name {
+  font-size: 30px;
+}
+.cr-king-float {
+  position: absolute;
+  right: 60px;
+  top: 150px;
+  z-index: 5;
+  max-width: 680px;
+}
+
+/* --- Nálepky u hlášek --- */
+.co-sticker {
+  position: absolute;
+  top: 50%;
+  margin-top: -110px;
+  z-index: 3;
+}
+.co-sticker--l {
+  left: 90px;
+}
+.co-sticker--r {
+  right: 90px;
+}

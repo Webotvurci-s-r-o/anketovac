@@ -1,0 +1,274 @@
+/* Mobil 390×844: kolo štěstí, zvrat, výběr cíle, čtení úkolu (rozhodnutí „Dynamika“). */
+.dyn-pl-count {
+  display: inline-block;
+  color: #ffd166;
+}
+
+.dyn-pl-casino {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 24px 16px;
+  text-align: center;
+  background: radial-gradient(circle at 50% 35%, #3b3a2a, #000b22 65%), #000b22;
+}
+
+.dyn-pl-wheel {
+  object-fit: contain;
+}
+
+.dyn-pl-wheel.is-spinning {
+  animation: dyn-pl-spin 0.5s linear infinite;
+}
+
+.dyn-pl-title {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.dyn-pl-spin {
+  position: relative;
+  width: 100%;
+  max-width: 340px;
+  min-height: 96px;
+  border: 0;
+  border-radius: 22px;
+  font: inherit;
+  font-size: 30px;
+  font-weight: 800;
+  color: #000b22;
+  background: #ffd166;
+  box-shadow: 0 10px 0 #b8902f;
+  animation: dyn-pl-pulse 0.9s ease-in-out infinite;
+}
+
+.dyn-pl-spin:active {
+  transform: translateY(6px);
+  box-shadow: 0 4px 0 #b8902f;
+}
+
+.dyn-pl-spin-secs {
+  display: block;
+  margin-top: 4px;
+  font-size: 16px;
+  font-weight: 600;
+  opacity: 0.75;
+}
+
+.dyn-pl-rolling {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--mist);
+}
+
+.dyn-pl-result {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 16px 20px;
+  border-radius: 18px;
+  font-size: 22px;
+  font-weight: 800;
+  border: 3px solid currentColor;
+}
+
+.dyn-pl-result.is-good {
+  color: #ffd166;
+}
+
+.dyn-pl-result.is-bad {
+  color: #ff7a6b;
+}
+
+.dyn-pl-result-icon {
+  font-size: 48px;
+}
+
+.dyn-pl-twist {
+  margin: 12px 0;
+  padding: 16px;
+  border-radius: 18px;
+  text-align: center;
+  background: var(--deep);
+  border: 3px solid #a99bff;
+}
+
+.dyn-pl-twist img {
+  display: block;
+  margin: 0 auto 6px;
+  object-fit: contain;
+}
+
+.dyn-pl-twist h2 {
+  margin: 4px 0 8px;
+  font-size: 24px;
+}
+
+.dyn-pl-twist p {
+  margin: 0;
+  color: var(--mist);
+}
+
+.dyn-pl-twist-kicker {
+  font-weight: 800;
+  color: #ffd166 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.dyn-pl-twist-me {
+  margin-top: 10px !important;
+  font-weight: 800;
+  color: var(--aquamarine) !important;
+}
+
+.dyn-pl-twist-badge {
+  display: inline-block;
+  margin: 8px auto;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-weight: 800;
+  color: #000b22;
+  background: #a99bff;
+}
+
+/* --- výběr cíle --- */
+.dyn-tp-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 310;
+  display: flex;
+  align-items: flex-end;
+  background: rgba(0, 11, 34, 0.7);
+}
+
+.dyn-tp-sheet {
+  width: 100%;
+  max-height: 82vh;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 16px calc(16px + env(safe-area-inset-bottom));
+  border-radius: 22px 22px 0 0;
+  background: var(--sea);
+  border-top: 2px solid var(--line);
+}
+
+.dyn-tp-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.dyn-tp-close {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  font-size: 20px;
+  color: var(--white);
+  background: var(--line);
+}
+
+.dyn-tp-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dyn-tp-row {
+  width: 100%;
+  min-height: 56px;
+  display: grid;
+  grid-template-columns: 34px 36px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  font: inherit;
+  color: var(--white);
+  text-align: left;
+  background: var(--deep);
+}
+
+.dyn-tp-row.is-picked {
+  border-color: #ff7a6b;
+  background: rgba(255, 122, 107, 0.16);
+}
+
+.dyn-tp-row:disabled {
+  opacity: 0.45;
+}
+
+.dyn-tp-rank {
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.dyn-tp-name {
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dyn-tp-pts {
+  font-size: 14px;
+  color: var(--mist);
+}
+
+.dyn-tp-me {
+  padding: 6px 12px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--aquamarine);
+  background: rgba(106, 234, 202, 0.1);
+}
+
+.dyn-tp-fire {
+  width: 100%;
+  justify-content: center;
+}
+
+/* --- trest: čtení úkolu --- */
+.mech-pv-reading {
+  margin: 10px 0 0;
+  font-weight: 800;
+  font-size: 20px;
+  color: #ffd166;
+}
+
+@keyframes dyn-pl-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes dyn-pl-pulse {
+  50% {
+    transform: scale(1.03);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dyn-pl-spin,
+  .dyn-pl-wheel.is-spinning {
+    animation: none;
+  }
+}

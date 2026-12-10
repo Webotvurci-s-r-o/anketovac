@@ -1,0 +1,330 @@
+/* Živé pozadí plátna (SeaBackdrop). Jen transform/opacity animace — drží 60 fps i na slabším stroji. */
+.bd {
+  --ray: 106, 234, 202; /* aquamarine v RGB */
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+.bd[data-mood='tense'] {
+  --ray: 108, 196, 255;
+}
+.bd[data-mood='gold'] {
+  --ray: 255, 209, 102;
+}
+
+/* Měkké světlo, které pomalu putuje. */
+.bd-glow {
+  position: absolute;
+  width: 1100px;
+  height: 1100px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(var(--ray), 0.13), rgba(var(--ray), 0) 70%);
+  transition: background 1.2s ease;
+  will-change: transform;
+}
+.bd-glow--a {
+  left: -300px;
+  top: -520px;
+  animation: bd-glow-a 26s ease-in-out infinite alternate;
+}
+.bd-glow--b {
+  right: -380px;
+  bottom: -560px;
+  background: radial-gradient(closest-side, rgba(28, 50, 99, 0.7), rgba(28, 50, 99, 0) 70%);
+  animation: bd-glow-b 31s ease-in-out infinite alternate;
+}
+.bd[data-mood='gold'] .bd-glow--b {
+  background: radial-gradient(closest-side, rgba(255, 209, 102, 0.16), rgba(255, 209, 102, 0) 70%);
+}
+@keyframes bd-glow-a {
+  to {
+    transform: translate3d(520px, 140px, 0) scale(1.15);
+  }
+}
+@keyframes bd-glow-b {
+  to {
+    transform: translate3d(-460px, -120px, 0) scale(0.9);
+  }
+}
+
+/* Světelné paprsky shora (jako slunce pod hladinou). */
+.bd-rays {
+  position: absolute;
+  left: 18%;
+  top: -260px;
+  width: 0;
+  height: 0;
+}
+.bd-rays span {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--w);
+  height: 1700px;
+  margin-left: calc(var(--w) / -2);
+  transform-origin: 50% 0;
+  transform: rotate(var(--r));
+  background: linear-gradient(180deg, rgba(var(--ray), 0.12) 0%, rgba(var(--ray), 0.05) 45%, rgba(var(--ray), 0) 85%);
+  clip-path: polygon(42% 0, 58% 0, 100% 100%, 0 100%);
+  animation: bd-ray var(--d) ease-in-out var(--delay) infinite alternate;
+  will-change: transform, opacity;
+}
+.bd[data-mood='gold'] .bd-rays span {
+  background: linear-gradient(180deg, rgba(var(--ray), 0.2) 0%, rgba(var(--ray), 0.08) 45%, rgba(var(--ray), 0) 85%);
+}
+@keyframes bd-ray {
+  0% {
+    opacity: 0.35;
+    transform: rotate(var(--r)) scaleX(0.8);
+  }
+  100% {
+    opacity: 1;
+    transform: rotate(calc(var(--r) + 7deg)) scaleX(1.25);
+  }
+}
+
+/* Třpyt — drobné hvězdičky na nebi. */
+.bd-sparkles i {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--mist);
+  box-shadow: 0 0 6px rgba(206, 213, 228, 0.8);
+  opacity: 0.15;
+  animation: bd-twinkle ease-in-out infinite;
+  will-change: opacity, transform;
+}
+@keyframes bd-twinkle {
+  0%,
+  100% {
+    opacity: 0.08;
+    transform: scale(0.6);
+  }
+  50% {
+    opacity: 0.75;
+    transform: scale(1.2);
+  }
+}
+
+/* Racci přeletují plátno. */
+.bd-gull {
+  position: absolute;
+  left: 0;
+  width: 60px;
+  height: 24px;
+  animation: bd-gull-fly linear infinite;
+  will-change: transform;
+}
+.bd-gull svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transform: scale(var(--gs, 1));
+}
+.bd-gull-wing {
+  fill: none;
+  stroke: var(--mist);
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  opacity: 0.55;
+  transform-origin: 30px 14px;
+  animation: bd-flap 0.9s ease-in-out infinite alternate;
+}
+.bd-gull-wing--r {
+  animation-delay: 0s;
+}
+@keyframes bd-gull-fly {
+  0% {
+    transform: translate3d(-120px, 0, 0);
+  }
+  25% {
+    transform: translate3d(500px, -30px, 0);
+  }
+  50% {
+    transform: translate3d(1000px, 10px, 0);
+  }
+  75% {
+    transform: translate3d(1500px, -24px, 0);
+  }
+  100% {
+    transform: translate3d(2080px, 0, 0);
+  }
+}
+@keyframes bd-flap {
+  from {
+    transform: scaleY(1);
+  }
+  to {
+    transform: scaleY(-0.35);
+  }
+}
+
+/* Kocábka na obzoru — pluje celou šířkou. */
+.bd-horizon {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 96px;
+  height: 80px;
+}
+.bd-horizon-boat {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 118px;
+  animation: bd-sail 95s linear infinite;
+  will-change: transform;
+}
+.bd-horizon-kocabka {
+  display: block;
+  width: 100%;
+  color: #1a3a78;
+  animation: scr-bob 5s ease-in-out infinite;
+}
+@keyframes bd-sail {
+  from {
+    transform: translate3d(-200px, 0, 0);
+  }
+  to {
+    transform: translate3d(2100px, 0, 0);
+  }
+}
+
+/* Bubliny stoupají z hlubin. */
+.bd-bubbles i {
+  position: absolute;
+  bottom: -40px;
+  border-radius: 50%;
+  border: 2px solid rgba(106, 234, 202, 0.28);
+  background: radial-gradient(circle at 32% 30%, rgba(255, 255, 255, 0.35), rgba(106, 234, 202, 0.05) 45%, rgba(106, 234, 202, 0) 70%);
+  animation: bd-bubble linear infinite;
+  will-change: transform, opacity;
+}
+@keyframes bd-bubble {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  30% {
+    transform: translate3d(var(--sway), -340px, 0);
+  }
+  60% {
+    transform: translate3d(calc(var(--sway) * -1), -700px, 0);
+  }
+  90% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate3d(0, -1180px, 0);
+    opacity: 0;
+  }
+}
+
+/* Moře: tři vrstvy vln, každá jinou rychlostí a s jiným houpáním (parallax). */
+.bd-sea {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 150px;
+}
+.bd-layer {
+  --tile: 36px;
+  --tile-h: 25px;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  will-change: transform;
+}
+.bd-wave {
+  position: relative;
+  left: calc(var(--tile) * -4);
+  width: calc(100% + var(--tile) * 8);
+  height: var(--tile-h);
+  background: var(--c);
+  -webkit-mask: var(--bd-wave) 0 0 / var(--tile) var(--tile-h) repeat-x;
+  mask: var(--bd-wave) 0 0 / var(--tile) var(--tile-h) repeat-x;
+  animation: bd-wave-slide var(--speed) linear infinite;
+  will-change: transform;
+}
+.bd-water {
+  height: var(--depth);
+  margin-top: -1px;
+  background: var(--c);
+}
+@keyframes bd-wave-slide {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(calc(var(--tile) * 4), 0, 0);
+  }
+}
+.bd-layer--3 {
+  --tile: 34px;
+  --tile-h: 24px;
+  --c: #0a1f49;
+  --speed: 26s;
+  --depth: 92px;
+  animation: bd-heave 7s ease-in-out infinite;
+}
+.bd-layer--2 {
+  --tile: 46px;
+  --tile-h: 32px;
+  --c: #0e2858;
+  --speed: 18s;
+  --depth: 52px;
+  animation: bd-heave 5.5s ease-in-out -2s infinite;
+}
+.bd-layer--2 .bd-wave {
+  animation-direction: reverse;
+}
+.bd-layer--1 {
+  --tile: 60px;
+  --tile-h: 42px;
+  --c: #133166;
+  --speed: 12s;
+  --depth: 14px;
+  animation: bd-heave 4.5s ease-in-out -1s infinite;
+}
+@keyframes bd-heave {
+  0%,
+  100% {
+    transform: translate3d(0, 6px, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+/* Jemná vinětace kolem okrajů — scéna víc „svítí“ uprostřed. */
+.bd-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(120% 90% at 50% 45%, rgba(0, 11, 34, 0) 55%, rgba(0, 11, 34, 0.55) 100%);
+}
+
+/* Scény, které mají vlastní moře v popředí, nechají backdropu jen vzdálenější vrstvy. */
+.scr-stage[data-status='lobby'] .bd-layer--1,
+.scr-stage[data-status='podium'] .bd-layer--1,
+.scr-stage[data-status='finished'] .bd-layer--1,
+.scr-stage[data-status='question_intro'] .bd-layer--1 {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bd *,
+  .bd *::before {
+    animation: none !important;
+  }
+  .bd-gulls,
+  .bd-bubbles,
+  .bd-horizon {
+    display: none;
+  }
+}
